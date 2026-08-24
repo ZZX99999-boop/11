@@ -1,0 +1,6 @@
+durian-cloud/
+├── server.js          # 后端服务
+├── package.json       # 依赖
+├── public/
+│   └── index.html     # 前端页面（完整版）
+└── README.md          # 部署说明

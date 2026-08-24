@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📦 冷冻榴莲 · 云端版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+        body { background: #f0f4f8; padding: 1rem; min-height: 100vh; }
+        .app { max-width: 1500px; margin: 0 auto; }
+
+        :root {
+            --freeze: #1e3a8a;
+            --freeze-light: #dbeafe;
+            --freeze-dark: #0f2a6a;
+            --gold: #b8860b;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --purple: #8b5cf6;
+            --customer: #059669;
+            --customer-light: #d1fae5;
+            --teal: #14b8a6;
+            --transfer: #8b5cf6;
+        }
+
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 0.5rem 2rem;
+            border-radius: 28px;
+            box-shadow: 0 4px 16px rgba(30, 58, 138, 0.08);
+            margin-bottom: 1.2rem;
+            border-left: 5px solid var(--freeze);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #1e293b;
+        }
+        .logo i { background: var(--freeze); color: white; padding: 10px; border-radius: 14px; font-size: 1.1rem; }
+        .logo span { color: var(--freeze); }
+        .logo small { font-size: 0.55rem; font-weight: 400; color: #94a3b8; margin-left: 6px; }
+        .nav-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        .btn {
+            padding: 0.35rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 0.8rem;
+        }
+        .btn-freeze { background: var(--freeze); color: white; }
+        .btn-freeze:hover { background: var(--freeze-dark); }
+        .btn-gold { background: var(--gold); color: white; }
+        .btn-gold:hover { background: #9a7a0a; }
+        .btn-green { background: var(--green); color: white; }
+        .btn-green:hover { background: #16a34a; }
+        .btn-orange { background: var(--orange); color: white; }
+        .btn-orange:hover { background: #d97706; }
+        .btn-danger { background: var(--red); color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-outline { background: transparent; border: 1px solid #e2e8f0; color: #1e293b; }
+        .btn-outline:hover { background: #f1f5f9; }
+        .btn-purple { background: var(--purple); color: white; }
+        .btn-purple:hover { background: #7c3aed; }
+        .btn-customer { background: var(--customer); color: white; }
+        .btn-customer:hover { background: #047857; }
+        .btn-teal { background: var(--teal); color: white; }
+        .btn-teal:hover { background: #0d9488; }
+        .btn-transfer { background: var(--transfer); color: white; }
+        .btn-transfer:hover { background: #7c3aed; }
+        .btn-sm { padding: 0.2rem 0.8rem; font-size: 0.7rem; }
+        .btn-xs { padding: 0.1rem 0.5rem; font-size: 0.6rem; }
+
+        .cloud-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.2rem 0.8rem;
+            border-radius: 60px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+        .kpi-card {
+            background: white;
+            padding: 0.7rem 1rem;
+            border-radius: 16px;
+            border: 1px solid #e9edf2;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .kpi-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+        .kpi-info h4 { font-size: 0.6rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.3px; }
+        .kpi-info .num { font-size: 1.3rem; font-weight: 700; color: #0f172a; }
+        .kpi-info .sub { font-size: 0.6rem; color: #94a3b8; }
+
+        .tabs {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1.2rem;
+            background: white;
+            padding: 0.25rem 0.8rem;
+            border-radius: 60px;
+            width: fit-content;
+            border: 1px solid #e9edf2;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 0.78rem;
+        }
+        .tab-btn.active { background: var(--freeze); color: white; }
+        .tab-btn:hover:not(.active) { background: var(--freeze-light); }
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        .table-wrap {
+            background: white;
+            border-radius: 18px;
+            padding: 0.3rem;
+            overflow-x: auto;
+            border: 1px solid #e9edf2;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 500px; }
+        th { text-align: left; padding: 0.5rem 0.8rem; background: #f8fafc; color: #334155; border-bottom: 1px solid #eef2f6; font-weight: 600; }
+        td { padding: 0.5rem 0.8rem; border-bottom: 1px solid #f1f5f9; }
+        tr:last-child td { border-bottom: none; }
+
+        .badge {
+            padding: 0.1rem 0.6rem;
+            border-radius: 60px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-raw { background: #fef3c7; color: #92400e; }
+        .badge-product { background: #dbeafe; color: #1e40af; }
+        .badge-customer { background: var(--customer-light); color: var(--customer); }
+        .badge-self { background: #f1f5f9; color: #475569; }
+        .badge-done { background: #dcfce7; color: #166534; }
+        .badge-pending { background: #fef9c3; color: #854d0e; }
+        .badge-transfer { background: #ede9fe; color: #6d28d9; }
+        .badge-log-in { background: #dcfce7; color: #166534; }
+        .badge-log-out { background: #fee2e2; color: #b91c1c; }
+        .badge-log-prod { background: #dbeafe; color: #1e40af; }
+        .badge-log-edit { background: #fef9c3; color: #854d0e; }
+        .badge-log-delete { background: #fecaca; color: #991b1b; }
+        .badge-cloud { background: #dcfce7; color: #166534; }
+
+        .empty-row td { padding: 1.5rem; text-align: center; color: #94a3b8; }
+
+        .action-icons i {
+            margin: 0 2px;
+            padding: 4px 6px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            transition: 0.15s;
+        }
+        .action-icons i:hover { background: #f1f5f9; color: #0f172a; }
+        .action-icons i.text-danger:hover { background: #fee2e2; color: #b91c1c; }
+        .action-icons i.text-success:hover { background: #dcfce7; color: #16a34a; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: white;
+            max-width: 680px;
+            width: 92%;
+            padding: 1.8rem;
+            border-radius: 28px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.2s ease;
+        }
+        .modal-box.wide { max-width: 850px; }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-box h2 { font-size: 1.1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .modal-box h2 i { cursor: pointer; color: #94a3b8; }
+        .form-group { margin-bottom: 0.7rem; }
+        .form-group label { font-weight: 600; display: block; margin-bottom: 0.15rem; font-size: 0.8rem; color: #1e293b; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--freeze); }
+        .form-row { display: flex; gap: 0.8rem; }
+        .form-row .form-group { flex: 1; }
+        .modal-actions { display: flex; gap: 0.8rem; justify-content: flex-end; margin-top: 1rem; }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            align-items: center;
+            background: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 1rem;
+            border: 1px solid #e9edf2;
+        }
+        .filter-bar label { font-weight: 600; color: #1e293b; font-size: 0.75rem; }
+        .filter-bar select, .filter-bar input {
+            padding: 0.2rem 0.6rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            outline: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e293b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            z-index: 2000;
+            animation: slideUp 0.3s ease;
+            display: none;
+            max-width: 400px;
+        }
+        .toast.show { display: block; }
+        .toast.success { border-left: 4px solid var(--green); }
+        .toast.error { border-left: 4px solid var(--red); }
+        .toast.warn { border-left: 4px solid var(--orange); }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0; top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .editable-note {
+            cursor: pointer;
+            min-width: 80px;
+            max-width: 150px;
+            word-wrap: break-word;
+            border-bottom: 1px dashed #d1d5db;
+            padding: 2px 4px;
+            transition: 0.15s;
+        }
+        .editable-note:hover { background: #f1f5f9; border-bottom-color: var(--freeze); }
+        .editable-note-empty { color: #94a3b8; font-style: italic; }
+
+        .log-detail { font-size: 0.75rem; color: #475569; max-width: 300px; word-wrap: break-word; }
+        .stats-period { font-size: 0.7rem; color: #94a3b8; margin-left: auto; }
+        .summary-title { font-size: 0.9rem; font-weight: 600; color: #1e293b; padding: 0.5rem 0 0.3rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .summary-title i { color: var(--freeze); }
+        .summary-total td { border-top: 2px solid var(--freeze); padding-top: 0.6rem; }
+
+        .out-batch-row, .ingredient-row, .output-row, .transfer-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            flex-wrap: wrap;
+        }
+        .out-batch-row select, .ingredient-row select, .transfer-row select {
+            flex: 2;
+            min-width: 150px;
+            padding: 0.3rem 0.6rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            outline: none;
+        }
+        .out-batch-row select:disabled, .ingredient-row select:disabled, .transfer-row select:disabled { color: #94a3b8; font-style: italic; }
+        .out-batch-row .stock-info, .ingredient-row .stock-info, .transfer-row .stock-info {
+            font-size: 0.7rem;
+            min-width: 80px;
+            text-align: center;
+            padding: 0.2rem 0.4rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        .stock-ok { color: var(--green); background: #dcfce7; }
+        .stock-warn { color: var(--orange); background: #fef9c3; }
+        .stock-error { color: var(--red); background: #fee2e2; }
+        .out-batch-row input, .ingredient-row input, .transfer-row input, .output-row input {
+            flex: 1;
+            min-width: 80px;
+            padding: 0.3rem 0.6rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            outline: none;
+        }
+        .out-batch-row input.error, .transfer-row input.error { border-color: var(--red); background: #fef2f2; }
+        .out-batch-row .btn, .ingredient-row .btn, .output-row .btn, .transfer-row .btn { flex-shrink: 0; }
+        .output-row select {
+            flex: 1.5;
+            min-width: 120px;
+            padding: 0.3rem 0.6rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.2rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .settings-item .label { flex: 1; font-size: 0.8rem; }
+        .settings-item .actions { display: flex; gap: 0.2rem; }
+        .settings-item .actions i {
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 0.7rem;
+            padding: 2px 4px;
+            border-radius: 4px;
+            transition: 0.15s;
+        }
+        .settings-item .actions i:hover { background: #f1f5f9; color: #0f172a; }
+        .settings-item .actions i.text-danger:hover { background: #fee2e2; color: #b91c1c; }
+        .settings-item .actions i.text-success:hover { background: #dcfce7; color: #16a34a; }
+
+        .order-detail-card {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            border: 1px solid #e9edf2;
+        }
+        .order-detail-card .row { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .order-detail-card .row .item { flex: 1; min-width: 120px; }
+        .order-detail-card .row .item .label { font-size: 0.7rem; color: #94a3b8; }
+        .order-detail-card .row .item .value { font-size: 0.95rem; font-weight: 600; color: #0f172a; }
+
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; align-items: stretch; gap: 0.5rem; padding: 0.8rem; }
+            .tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+            .kpi-grid { grid-template-columns: 1fr 1fr; }
+            .filter-bar { flex-direction: column; align-items: stretch; }
+            .form-row { flex-direction: column; gap: 0.5rem; }
+            .out-batch-row select, .out-batch-row input, .ingredient-row select, .ingredient-row input,
+            .output-row select, .output-row input, .transfer-row select, .transfer-row input { flex: 1 1 100%; }
+            .log-detail { max-width: 120px; }
+            .order-detail-card .row .item { min-width: 80px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+
+    <!-- ===== 导航 ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-cloud"></i>
+            <span>冷冻</span><span style="color:#1e293b;">榴莲</span>
+            <small>☁️ 云端版</small>
+        </div>
+        <div class="nav-btns">
+            <span class="cloud-badge"><i class="fas fa-check-circle"></i> 云端已连接</span>
+            <button class="btn btn-gold btn-sm" onclick="openStockInModal()"><i class="fas fa-arrow-down"></i> 入库</button>
+            <button class="btn btn-customer btn-sm" onclick="openCustomerStockInModal()"><i class="fas fa-user-plus"></i> 客户入库</button>
+            <button class="btn btn-purple btn-sm" onclick="openOrderModal()"><i class="fas fa-plus-circle"></i> 生产</button>
+            <button class="btn btn-transfer btn-sm" onclick="openTransferModal()"><i class="fas fa-exchange-alt"></i> 调拨</button>
+            <button class="btn btn-orange btn-sm" onclick="openOutModal()"><i class="fas fa-arrow-up"></i> 出库</button>
+            <button class="btn btn-outline btn-sm" onclick="openSettingsModal()"><i class="fas fa-sliders-h"></i> 设置</button>
+            <button class="btn btn-outline btn-sm" onclick="exportData()"><i class="fas fa-download"></i> 导出</button>
+            <span class="file-input-wrapper">
+                <button class="btn btn-outline btn-sm"><i class="fas fa-upload"></i> 导入</button>
+                <input type="file" id="importFile" accept=".json" onchange="importData(event)" />
+            </span>
+        </div>
+    </nav>
+
+    <!-- ===== KPI ===== -->
+    <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-icon" style="background:#fef3c7;color:#92400e;"><i class="fas fa-warehouse"></i></div><div class="kpi-info"><h4>自有带核</h4><div class="num" id="kpiSelfRaw">0</div><div class="sub">箱</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background:#dbeafe;color:#1e40af;"><i class="fas fa-boxes"></i></div><div class="kpi-info"><h4>自有无核</h4><div class="num" id="kpiSelfProduct">0</div><div class="sub">箱</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-user"></i></div><div class="kpi-info"><h4>客户带核</h4><div class="num" id="kpiCustomerRaw">0</div><div class="sub">箱</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-user-check"></i></div><div class="kpi-info"><h4>客户无核</h4><div class="num" id="kpiCustomerProduct">0</div><div class="sub">箱</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background:#f1f5f9;color:#475569;"><i class="fas fa-history"></i></div><div class="kpi-info"><h4>操作日志</h4><div class="num" id="kpiLogCount">0</div><div class="sub">条</div></div></div>
+    </div>
+
+    <!-- ===== 标签页 ===== -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tabInventory">📦 库存</button>
+        <button class="tab-btn" data-tab="tabOrders">📋 生产单</button>
+        <button class="tab-btn" data-tab="tabTransfer">🔄 调拨记录</button>
+        <button class="tab-btn" data-tab="tabOut">📤 出库</button>
+        <button class="tab-btn" data-tab="tabStats">📊 统计</button>
+        <button class="tab-btn" data-tab="tabLog">📋 日志</button>
+    </div>
+
+    <!-- ===== 面板：库存 ===== -->
+    <div id="tabInventory" class="panel active">
+        <div class="filter-bar">
+            <label>归属</label>
+            <select id="invOwner" onchange="renderInventory()">
+                <option value="all">全部</option>
+                <option value="self">自有</option>
+                <option value="customer">客户</option>
+            </select>
+            <label>客户</label>
+            <select id="invCustomer" onchange="renderInventory()">
+                <option value="all">全部客户</option>
+            </select>
+            <label>类型</label>
+            <select id="invType" onchange="renderInventory()">
+                <option value="all">全部</option>
+                <option value="raw">带核</option>
+                <option value="product">无核</option>
+            </select>
+            <span style="font-size:0.7rem;color:#94a3b8;margin-left:auto;">💡 双击备注可编辑</span>
+        </div>
+        <div class="table-wrap" style="margin-bottom:1.5rem;">
+            <table>
+                <thead><tr><th>商品</th><th>归属</th><th>客户</th><th>类型</th><th>库存（箱）</th><th>备注</th><th>操作</th></tr></thead>
+                <tbody id="inventoryTable"></tbody>
+            </table>
+        </div>
+        <div class="summary-title">
+            <i class="fas fa-chart-simple"></i> 按品种 + 归属 + 类型 汇总
+            <span style="font-size:0.7rem;font-weight:400;color:#94a3b8;margin-left:8px;">（当前库存）</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>品种</th><th>归属</th><th>类型</th><th style="text-align:right;">库存（箱）</th></tr></thead>
+                <tbody id="summaryTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== 面板：生产单 ===== -->
+    <div id="tabOrders" class="panel">
+        <div class="filter-bar">
+            <label>类型</label>
+            <select id="orderTypeFilter" onchange="renderOrders()">
+                <option value="all">全部</option>
+                <option value="self">自有加工</option>
+                <option value="customer">客户加工</option>
+            </select>
+            <label>客户</label>
+            <select id="orderCustomerFilter" onchange="renderOrders()">
+                <option value="all">全部客户</option>
+            </select>
+            <label>状态</label>
+            <select id="orderStatusFilter" onchange="renderOrders()">
+                <option value="all">全部</option>
+                <option value="draft">草稿</option>
+                <option value="completed">已完成</option>
+            </select>
+            <button class="btn btn-purple btn-sm" onclick="openOrderModal()"><i class="fas fa-plus"></i> 新建生产</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>单号</th><th>类型</th><th>客户</th><th>原料</th><th>产出</th><th>状态</th><th>日期</th><th>操作</th></tr></thead>
+                <tbody id="orderTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== 面板：调拨记录 ===== -->
+    <div id="tabTransfer" class="panel">
+        <div class="filter-bar">
+            <label>方向</label>
+            <select id="transferDirection" onchange="renderTransfers()">
+                <option value="all">全部</option>
+                <option value="customer_to_self">客户 → 自有</option>
+                <option value="self_to_customer">自有 → 客户</option>
+            </select>
+            <label>客户</label>
+            <select id="transferCustomer" onchange="renderTransfers()">
+                <option value="all">全部客户</option>
+            </select>
+            <button class="btn btn-transfer btn-sm" onclick="openTransferModal()"><i class="fas fa-exchange-alt"></i> 新建调拨</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>编号</th><th>方向</th><th>品种</th><th>类型</th><th>数量（箱）</th><th>来源</th><th>去向</th><th>备注</th><th>日期</th><th>操作</th></tr></thead>
+                <tbody id="transferTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== 面板：出库 ===== -->
+    <div id="tabOut" class="panel">
+        <div class="filter-bar">
+            <label>归属</label>
+            <select id="outOwner" onchange="renderOutRecords()">
+                <option value="all">全部</option>
+                <option value="self">自有</option>
+                <option value="customer">客户</option>
+            </select>
+            <label>客户</label>
+            <select id="outCustomerFilter" onchange="renderOutRecords()">
+                <option value="all">全部客户</option>
+            </select>
+            <button class="btn btn-orange btn-sm" onclick="openOutModal()"><i class="fas fa-plus"></i> 新增出库</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>编号</th><th>归属</th><th>客户</th><th>品种</th><th>类型</th><th>出库（箱）</th><th>来源批次</th><th>备注</th><th>日期</th><th>操作</th></tr></thead>
+                <tbody id="outTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== 面板：统计 ===== -->
+    <div id="tabStats" class="panel">
+        <div class="filter-bar">
+            <label>类型</label>
+            <select id="statsType" onchange="renderStats()">
+                <option value="all">全部</option>
+                <option value="self">自有</option>
+                <option value="customer">客户</option>
+            </select>
+            <label>客户</label>
+            <select id="statsCustomer" onchange="renderStats()">
+                <option value="all">全部客户</option>
+            </select>
+            <label><i class="far fa-calendar-alt"></i> 开始</label>
+            <input type="date" id="statsDateFrom" />
+            <label>结束</label>
+            <input type="date" id="statsDateTo" />
+            <button class="btn btn-freeze btn-sm" onclick="applyStatsFilter()"><i class="fas fa-search"></i> 查询</button>
+            <button class="btn btn-outline btn-sm" onclick="resetStatsFilter()"><i class="fas fa-undo"></i> 重置</button>
+            <span class="stats-period" id="statsPeriodLabel">📅 显示全部数据</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>客户</th><th>类型</th><th>生产单数</th><th>原料消耗（箱）</th><th>产出总量（箱）</th></tr></thead>
+                <tbody id="statsTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== 面板：日志 ===== -->
+    <div id="tabLog" class="panel">
+        <div class="filter-bar">
+            <label>操作类型</label>
+            <select id="logType" onchange="renderLogs()">
+                <option value="all">全部</option>
+                <option value="入库">入库</option>
+                <option value="生产">生产</option>
+                <option value="调拨">调拨</option>
+                <option value="出库">出库</option>
+                <option value="编辑库存">编辑库存</option>
+                <option value="删除库存">删除库存</option>
+                <option value="备注修改">备注修改</option>
+                <option value="删除记录">删除记录</option>
+            </select>
+            <button class="btn btn-outline btn-sm" onclick="clearLogFilter()"><i class="fas fa-undo"></i> 重置</button>
+            <button class="btn btn-outline btn-sm" onclick="exportLogCSV()"><i class="fas fa-file-csv"></i> 导出CSV</button>
+            <span style="font-size:0.7rem;color:#94a3b8;margin-left:auto;" id="logCountDisplay">共 0 条</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th style="width:60px;">序号</th><th style="width:80px;">时间</th><th style="width:70px;">操作类型</th><th>操作详情</th></tr></thead>
+                <tbody id="logTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== 模态框：入库 ===== -->
+    <div class="modal-overlay" id="stockInModal">
+        <div class="modal-box">
+            <h2>📥 入库 <i class="fas fa-times" onclick="closeModal('stockInModal')"></i></h2>
+            <form id="stockInForm" onsubmit="stockIn(event)">
+                <div class="form-group">
+                    <label>类型 *</label>
+                    <select id="sinType" required>
+                        <option value="raw">带核</option>
+                        <option value="product">无核</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>品种 *</label><select id="sinVariety" required></select></div>
+                <div class="form-group"><label>数量（箱）*</label><input type="number" id="sinQty" min="0.1" step="0.1" placeholder="例：10" required /></div>
+                <div class="form-group"><label>备注</label><input type="text" id="sinNote" placeholder="批次号/产地等" /></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('stockInModal')">取消</button>
+                    <button type="submit" class="btn btn-gold">确认入库</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== 模态框：客户入库 ===== -->
+    <div class="modal-overlay" id="customerStockInModal">
+        <div class="modal-box">
+            <h2>📥 客户入库 <i class="fas fa-times" onclick="closeModal('customerStockInModal')"></i></h2>
+            <form id="customerStockInForm" onsubmit="customerStockIn(event)">
+                <div class="form-group"><label>客户 *</label><select id="csinCustomer" required></select></div>
+                <div class="form-group">
+                    <label>类型 *</label>
+                    <select id="csinType" required>
+                        <option value="raw">带核</option>
+                        <option value="product">无核</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>品种 *</label><select id="csinVariety" required></select></div>
+                <div class="form-group"><label>数量（箱）*</label><input type="number" id="csinQty" min="0.1" step="0.1" placeholder="例：10" required /></div>
+                <div class="form-group"><label>备注</label><input type="text" id="csinNote" placeholder="客户批次号" /></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('customerStockInModal')">取消</button>
+                    <button type="submit" class="btn btn-customer">确认入库</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== 模态框：生产单 ===== -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-box wide">
+            <h2 id="orderModalTitle">📋 新建生产单 <i class="fas fa-times" onclick="closeModal('orderModal')"></i></h2>
+            <form id="orderForm" onsubmit="saveOrder(event)">
+                <input type="hidden" id="orderEditId" value="" />
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>生产类型 *</label>
+                        <select id="orderType" required onchange="toggleOrderCustomer()">
+                            <option value="self">自有加工</option>
+                            <option value="customer">客户加工</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="orderCustomerGroup">
+                        <label>客户 *</label>
+                        <select id="orderCustomer" required></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="orderStatus">
+                            <option value="draft">草稿</option>
+                            <option value="completed">已完成</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>备注</label>
+                        <input type="text" id="orderNote" placeholder="备注信息" />
+                    </div>
+                </div>
+                <div style="margin-bottom:0.5rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+                        <label style="font-weight:600;font-size:0.8rem;">📥 原料（带核）</label>
+                        <button type="button" class="btn btn-freeze btn-xs" onclick="addOrderIngredient()"><i class="fas fa-plus"></i> 添加原料</button>
+                    </div>
+                    <div id="orderIngredientList">
+                        <div class="ingredient-row">
+                            <select class="order-ingredient-variety" onchange="updateOrderStockInfo(this)"><option value="">-- 选择品种 --</option></select>
+                            <span class="stock-info">库存: -</span>
+                            <input type="number" class="order-ingredient-qty" placeholder="用量（箱）" min="0.1" step="0.1" />
+                            <button type="button" class="btn btn-danger btn-xs" onclick="removeOrderIngredient(this)"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div style="font-size:0.7rem;color:#94a3b8;margin-top:0.3rem;">💡 设为「已完成」时自动扣减原料、增加成品库存</div>
+                </div>
+                <div style="margin-bottom:0.5rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+                        <label style="font-weight:600;font-size:0.8rem;">📤 产出</label>
+                        <button type="button" class="btn btn-teal btn-xs" onclick="addOrderOutput()"><i class="fas fa-plus"></i> 添加产出</button>
+                    </div>
+                    <div id="orderOutputList">
+                        <div class="output-row">
+                            <input type="text" class="order-output-name" placeholder="产品名称" />
+                            <input type="number" class="order-output-qty" placeholder="数量（箱）" min="0.1" step="0.1" />
+                            <button type="button" class="btn btn-danger btn-xs" onclick="removeOrderOutput(this)"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('orderModal')">取消</button>
+                    <button type="submit" class="btn btn-purple">保存生产单</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== 模态框：生产单详情 ===== -->
+    <div class="modal-overlay" id="orderDetailModal">
+        <div class="modal-box wide">
+            <h2 id="orderDetailTitle">📄 生产单详情 <i class="fas fa-times" onclick="closeModal('orderDetailModal')"></i></h2>
+            <div id="orderDetailContent"></div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('orderDetailModal')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 模态框：调拨 ===== -->
+    <div class="modal-overlay" id="transferModal">
+        <div class="modal-box wide">
+            <h2>🔄 库存调拨 <i class="fas fa-times" onclick="closeModal('transferModal')"></i></h2>
+            <form id="transferForm" onsubmit="submitTransfer(event)">
+                <div class="form-group">
+                    <label>调拨方向 *</label>
+                    <select id="transferDirectionSelect" required onchange="toggleTransferCustomer()">
+                        <option value="customer_to_self">客户 → 自有（客户卖货给您）</option>
+                        <option value="self_to_customer">自有 → 客户（您卖货给客户）</option>
+                    </select>
+                </div>
+                <div class="form-group" id="transferTargetCustomerGroup">
+                    <label>目标客户 *</label>
+                    <select id="transferTargetCustomer" required></select>
+                </div>
+                <div style="margin-bottom:0.5rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+                        <label style="font-weight:600;font-size:0.8rem;">📦 选择批次</label>
+                        <button type="button" class="btn btn-freeze btn-xs" onclick="addTransferRow()"><i class="fas fa-plus"></i> 添加批次</button>
+                    </div>
+                    <div id="transferBatchContainer">
+                        <div class="transfer-row">
+                            <select class="transfer-batch-select" onchange="onTransferBatchChange(this)"><option value="">-- 选择批次 --</option></select>
+                            <span class="stock-info">库存: -</span>
+                            <input type="number" class="transfer-qty" placeholder="调拨数量" min="0.1" step="0.1" oninput="validateTransferQty(this)" />
+                            <button type="button" class="btn btn-danger btn-xs" onclick="removeTransferRow(this)"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div style="font-size:0.7rem;color:#94a3b8;margin-top:0.3rem;">💡 已选批次自动禁用，防止重复调拨</div>
+                </div>
+                <div class="form-group">
+                    <label>备注</label>
+                    <input type="text" id="transferNote" placeholder="调拨原因" />
+                </div>
+                <div id="transferSummary" style="background:#f1f5f9;padding:0.5rem;border-radius:12px;font-size:0.8rem;margin-bottom:0.7rem;">
+                    📊 合计调拨：<span id="transferTotalQty">0</span> 箱
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('transferModal')">取消</button>
+                    <button type="submit" class="btn btn-transfer" id="submitTransferBtn">确认调拨</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== 模态框：出库 ===== -->
+    <div class="modal-overlay" id="outModal">
+        <div class="modal-box wide">
+            <h2>📤 出库 <i class="fas fa-times" onclick="closeModal('outModal')"></i></h2>
+            <form id="outForm" onsubmit="submitOut(event)">
+                <div class="form-group">
+                    <label>出库类型 *</label>
+                    <select id="outOwnerType" required onchange="toggleOutCustomer()">
+                        <option value="self">自有出库</option>
+                        <option value="customer">客户出库</option>
+                    </select>
+                </div>
+                <div class="form-group" id="outCustomerGroup">
+                    <label>客户 *</label>
+                    <select id="outCustomer" required></select>
+                </div>
+                <div style="margin-bottom:0.5rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+                        <label style="font-weight:600;font-size:0.8rem;">📦 选择批次</label>
+                        <button type="button" class="btn btn-freeze btn-xs" onclick="addOutRow()"><i class="fas fa-plus"></i> 添加批次</button>
+                    </div>
+                    <div id="outBatchContainer">
+                        <div class="out-batch-row">
+                            <select class="out-batch-select" onchange="onOutBatchChange(this)"><option value="">-- 选择批次 --</option></select>
+                            <span class="stock-info">库存: -</span>
+                            <input type="number" class="out-qty" placeholder="出库数量" min="0.1" step="0.1" oninput="validateOutQty2(this)" />
+                            <button type="button" class="btn btn-danger btn-xs" onclick="removeOutRow2(this)"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div style="font-size:0.7rem;color:#94a3b8;margin-top:0.3rem;">💡 已选批次自动禁用，防止重复出库</div>
+                </div>
+                <div class="form-group">
+                    <label>备注</label>
+                    <input type="text" id="outNote2" placeholder="出库原因" />
+                </div>
+                <div id="outSummary2" style="background:#f1f5f9;padding:0.5rem;border-radius:12px;font-size:0.8rem;margin-bottom:0.7rem;">
+                    📊 合计出库：<span id="outTotalQty2">0</span> 箱
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('outModal')">取消</button>
+                    <button type="submit" class="btn btn-orange" id="submitOutBtn">确认出库</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== 模态框：设置 ===== -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-box wide">
+            <h2>⚙️ 系统设置 <i class="fas fa-times" onclick="closeModal('settingsModal')"></i></h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div style="background:white;padding:1rem;border-radius:18px;border:1px solid #e9edf2;">
+                    <h3 style="font-size:0.9rem;margin-bottom:0.6rem;"><i class="fas fa-tag"></i> 品种</h3>
+                    <div id="varietyList"></div>
+                    <div style="display:flex;gap:0.4rem;margin-top:0.5rem;">
+                        <input type="text" id="newVariety" placeholder="新品种" style="flex:1;padding:0.25rem 0.6rem;border:1px solid #e2e8f0;border-radius:30px;font-size:0.75rem;outline:none;" />
+                        <button class="btn btn-freeze btn-xs" onclick="addVariety()">添加</button>
+                    </div>
+                </div>
+                <div style="background:white;padding:1rem;border-radius:18px;border:1px solid #e9edf2;">
+                    <h3 style="font-size:0.9rem;margin-bottom:0.6rem;"><i class="fas fa-users"></i> 客户管理</h3>
+                    <div id="customerList"></div>
+                    <div style="display:flex;gap:0.4rem;margin-top:0.5rem;">
+                        <input type="text" id="newCustomer" placeholder="客户名称" style="flex:1;padding:0.25rem 0.6rem;border:1px solid #e2e8f0;border-radius:30px;font-size:0.75rem;outline:none;" />
+                        <button class="btn btn-customer btn-xs" onclick="addCustomer()">添加</button>
+                    </div>
+                </div>
+                <div style="background:white;padding:1rem;border-radius:18px;border:1px solid #e9edf2;grid-column:1/3;">
+                    <h3 style="font-size:0.9rem;margin-bottom:0.6rem;"><i class="fas fa-database"></i> 数据管理</h3>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                        <button class="btn btn-outline btn-sm" onclick="exportData()"><i class="fas fa-download"></i> 导出</button>
+                        <span class="file-input-wrapper">
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-upload"></i> 导入</button>
+                            <input type="file" id="importFile2" accept=".json" onchange="importData(event)" />
+                        </span>
+                        <button class="btn btn-danger btn-sm" onclick="clearDataOnly()"><i class="fas fa-eraser"></i> 清空数据</button>
+                        <button class="btn btn-danger btn-sm" onclick="resetAllData()"><i class="fas fa-undo"></i> 重置全部</button>
+                    </div>
+                    <div style="font-size:0.7rem;color:#94a3b8;margin-top:0.5rem;">
+                        💡 「清空数据」保留设置，仅清除业务数据
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('settingsModal')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Toast ===== -->
+    <div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+// ================================================================
+//  云端 API 数据层
+// ================================================================
+
+const API_BASE = window.location.origin + '/api';
+let inventory = [];
+let orders = [];
+let transferRecords = [];
+let outRecords = [];
+let operationLogs = [];
+let customers = [];
+let settings = { varieties: ['猫山王', '黑刺', '金枕', '干尧'] };
+let statsDateFrom = null;
+let statsDateTo = null;
+
+// ---------- 核心数据函数 ----------
+function getDisplayQty(qty) { return Number(qty).toFixed(1); }
+function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+// ---------- 从云端加载 ----------
+async function loadAll() {
+    try {
+        const response = await fetch(`${API_BASE}/data`);
+        const result = await response.json();
+        if (result.success) {
+            const d = result.data;
+            inventory = d.inventory || [];
+            orders = d.orders || [];
+            transferRecords = d.transferRecords || [];
+            outRecords = d.outRecords || [];
+            operationLogs = d.operationLogs || [];
+            customers = d.customers || [];
+            settings = d.settings || settings;
+            if (!settings.varieties || settings.varieties.length === 0) settings.varieties = ['猫山王', '黑刺', '金枕', '干尧'];
+            renderAll();
+            toast('✅ 数据已同步');
+            return;
+        }
+    } catch (e) {
+        console.warn('云端连接失败，使用本地缓存:', e);
+        // 尝试从 localStorage 加载
+        loadFromLocal();
+    }
+    renderAll();
+}
+
+function loadFromLocal() {
+    const raw = localStorage.getItem('durian_cloud_cache');
+    if (!raw) { resetToDefault(); return; }
+    try {
+        const d = JSON.parse(raw);
+        inventory = d.inventory || [];
+        orders = d.orders || [];
+        transferRecords = d.transferRecords || [];
+        outRecords = d.outRecords || [];
+        operationLogs = d.operationLogs || [];
+        customers = d.customers || [];
+        settings = d.settings || settings;
+    } catch { resetToDefault(); }
+}
+
+// ---------- 保存到云端 ----------
+async function saveAll() {
+    const data = { inventory, orders, transferRecords, outRecords, operationLogs, customers, settings };
+    try {
+        const response = await fetch(`${API_BASE}/data`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (result.success) {
+            console.log('✅ 已同步到云端');
+            // 同时缓存到本地
+            localStorage.setItem('durian_cloud_cache', JSON.stringify(data));
+        } else {
+            console.error('❌ 同步失败:', result.error);
+            localStorage.setItem('durian_cloud_cache', JSON.stringify(data));
+        }
+    } catch (e) {
+        console.error('❌ 网络错误，保存到本地缓存:', e);
+        localStorage.setItem('durian_cloud_cache', JSON.stringify(data));
+    }
+}
+
+function resetToDefault() {
+    const now = new Date();
+    const dateStr = now.toISOString().slice(0, 10);
+    customers = [
+        { id: 'c1', name: '张三水果行' },
+        { id: 'c2', name: '李记食品' },
+    ];
+    inventory = [
+        { id: 'r1', variety: '猫山王', type: 'raw', qty: 25, owner: 'self', customerId: null, note: '自有批次A', createdAt: dateStr },
+        { id: 'r2', variety: '金枕', type: 'raw', qty: 18, owner: 'self', customerId: null, note: '自有批次B', createdAt: dateStr },
+        { id: 'c1r1', variety: '猫山王', type: 'raw', qty: 30, owner: 'customer', customerId: 'c1', note: '客户A-批次1', createdAt: dateStr },
+        { id: 'p1', variety: '猫山王果肉', type: 'product', qty: 10, owner: 'self', customerId: null, note: '自有生产', createdAt: dateStr },
+        { id: 'c1p1', variety: '猫山王果肉', type: 'product', qty: 8, owner: 'customer', customerId: 'c1', note: '客户A-生产', createdAt: dateStr },
+    ];
+    orders = [
+        { id: 'o1', type: 'customer', customerId: 'c1', status: 'completed', note: '第一批加工', ingredients: [{ variety: '猫山王', qty: 10 }], outputs: [{ name: '猫山王果肉', qty: 6 }], createdAt: now.toLocaleString('zh-CN'), updatedAt: now.toLocaleString('zh-CN') }
+    ];
+    transferRecords = [];
+    outRecords = [];
+    operationLogs = [
+        { id: 'l1', type: '入库', detail: '自有 带核 猫山王 25箱', time: now.toLocaleString('zh-CN') },
+        { id: 'l2', type: '入库', detail: '客户 张三水果行 带核 猫山王 30箱', time: now.toLocaleString('zh-CN') },
+        { id: 'l3', type: '生产', detail: '客户生产单 #o1 客户 张三水果行', time: now.toLocaleString('zh-CN') },
+    ];
+    saveAll();
+}
+
+function toast(msg, type = 'success') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show ' + type;
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+// ================================================================
+//  工具函数
+// ================================================================
+
+function getAllVarieties() {
+    const all = [...settings.varieties];
+    inventory.forEach(item => { if (!all.includes(item.variety)) all.push(item.variety); });
+    orders.forEach(o => { o.outputs.forEach(out => { if (!all.includes(out.name)) all.push(out.name); }); });
+    return all.sort();
+}
+
+function getCustomerName(id) {
+    const c = customers.find(c => c.id === id);
+    return c ? c.name : '未知客户';
+}
+
+function getOwnerLabel(owner, customerId) {
+    if (owner === 'self') return '自有';
+    if (customerId) return getCustomerName(customerId);
+    return '客户';
+}
+
+function getOwnerBadge(owner, customerId) {
+    if (owner === 'self') return 'badge-self';
+    return 'badge-customer';
+}
+
+function getStatusLabel(status) {
+    return { draft: '草稿', completed: '已完成' }[status] || status;
+}
+
+function getStatusBadge(status) {
+    return { draft: 'badge-pending', completed: 'badge-done' }[status] || 'badge-pending';
+}
+
+function addLog(type, detail) {
+    operationLogs.push({
+        id: genId(),
+        type: type,
+        detail: detail,
+        time: new Date().toLocaleString('zh-CN')
+    });
+    if (operationLogs.length > 1000) operationLogs = operationLogs.slice(-1000);
+    saveAll();
+}
+
+function isDateInRange(dateStr, from, to) {
+    if (!dateStr) return true;
+    const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return true;
+    if (from) { const fd = new Date(from); fd.setHours(0,0,0,0); if (date < fd) return false; }
+    if (to) { const td = new Date(to); td.setHours(23,59,59,999); if (date > td) return false; }
+    return true;
+}
+
+function populateSelect(id, options, current) {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const val = current || sel.value;
+    sel.innerHTML = options.map(o => `<option value="${o}">${o}</option>`).join('');
+    if (options.includes(val)) sel.value = val;
+}
+
+function populateCustomerSelect(id, current) {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const val = current || sel.value;
+    sel.innerHTML = customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    if (customers.some(c => c.id === val)) sel.value = val;
+}
+
+function calcTotalRawConsumed(order) {
+    return (order.ingredients || []).reduce((s, i) => s + (i.qty || 0), 0);
+}
+
+function calcTotalOutput(order) {
+    return (order.outputs || []).reduce((s, o) => s + (o.qty || 0), 0);
+}
+
+// ================================================================
+//  生产单库存更新
+// ================================================================
+
+function applyOrderToInventory(order) {
+    if (order.status !== 'completed') return;
+    const owner = order.type === 'self' ? 'self' : 'customer';
+    const customerId = order.customerId || null;
+
+    for (const ing of order.ingredients) {
+        let remaining = ing.qty;
+        const stockItems = inventory.filter(i =>
+            i.type === 'raw' && i.variety === ing.variety && i.owner === owner &&
+            (owner === 'self' || i.customerId === customerId)
+        ).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+        for (const item of stockItems) {
+            if (remaining <= 0) break;
+            const deduct = Math.min(item.qty, remaining);
+            item.qty -= deduct;
+            remaining -= deduct;
+        }
+    }
+
+    for (const out of order.outputs) {
+        let existing = inventory.find(i =>
+            i.type === 'product' && i.variety === out.name && i.owner === owner &&
+            (owner === 'self' || i.customerId === customerId)
+        );
+        if (existing) {
+            existing.qty += out.qty;
+        } else {
+            inventory.push({
+                id: genId(),
+                variety: out.name,
+                type: 'product',
+                qty: out.qty,
+                owner: owner,
+                customerId: customerId,
+                note: `生产单 #${order.id.slice(0,6)}`,
+                createdAt: new Date().toISOString().slice(0, 10)
+            });
+        }
+    }
+    inventory = inventory.filter(i => i.qty > 0);
+}
+
+function rollbackOrderFromInventory(order) {
+    if (order.status !== 'completed') return;
+    const owner = order.type === 'self' ? 'self' : 'customer';
+    const customerId = order.customerId || null;
+
+    for (const ing of order.ingredients) {
+        inventory.push({
+            id: genId(),
+            variety: ing.variety,
+            type: 'raw',
+            qty: ing.qty,
+            owner: owner,
+            customerId: customerId,
+            note: `回滚-生产单 #${order.id.slice(0,6)}`,
+            createdAt: new Date().toISOString().slice(0, 10)
+        });
+    }
+
+    for (const out of order.outputs) {
+        let remaining = out.qty;
+        const stockItems = inventory.filter(i =>
+            i.type === 'product' && i.variety === out.name && i.owner === owner &&
+            (owner === 'self' || i.customerId === customerId)
+        ).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+        for (const item of stockItems) {
+            if (remaining <= 0) break;
+            const deduct = Math.min(item.qty, remaining);
+            item.qty -= deduct;
+            remaining -= deduct;
+        }
+    }
+    inventory = inventory.filter(i => i.qty > 0);
+}
+
+// ================================================================
+//  调拨核心逻辑
+// ================================================================
+
+function getTransferContext() {
+    const direction = document.getElementById('transferDirectionSelect').value;
+    const targetCustomerId = document.getElementById('transferTargetCustomer').value;
+    return { direction, targetCustomerId };
+}
+
+function getAvailableTransferBatches() {
+    const ctx = getTransferContext();
+    let items = inventory.filter(i => i.qty > 0);
+    if (ctx.direction === 'customer_to_self') {
+        items = items.filter(i => i.owner === 'customer');
+    } else if (ctx.direction === 'self_to_customer') {
+        items = items.filter(i => i.owner === 'self');
+    }
+    return items;
+}
+
+function refreshTransferBatchOptions() {
+    const selects = document.querySelectorAll('.transfer-batch-select');
+    const available = getAvailableTransferBatches();
+    const selectedIds = [];
+    selects.forEach(sel => { if (sel.value && available.some(b => b.id === sel.value)) selectedIds.push(sel.value); });
+
+    selects.forEach(sel => {
+        const currentVal = sel.value;
+        sel.innerHTML = `<option value="">-- 选择批次 --</option>`;
+        available.forEach(item => {
+            const isSelectedByOther = selectedIds.includes(item.id) && item.id !== currentVal;
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            const typeLabel = item.type === 'raw' ? '带核' : '无核';
+            const ownerLabel = item.owner === 'self' ? '自有' : getCustomerName(item.customerId);
+            opt.textContent = `${ownerLabel} ${item.variety} ${typeLabel} | ${getDisplayQty(item.qty)}箱${item.note ? ' | ' + item.note : ''}`;
+            if (isSelectedByOther) { opt.disabled = true; opt.textContent += ' ⚠️ 已选'; }
+            sel.appendChild(opt);
+        });
+        if (currentVal && available.some(b => b.id === currentVal)) sel.value = currentVal;
+        else sel.value = '';
+        updateTransferBatchInfo(sel);
+    });
+    updateTransferTotal();
+}
+
+function onTransferBatchChange(select) { refreshTransferBatchOptions(); }
+
+function updateTransferBatchInfo(select) {
+    const row = select.closest('.transfer-row');
+    const infoSpan = row.querySelector('.stock-info');
+    const qtyInput = row.querySelector('.transfer-qty');
+    const batchId = select.value;
+    if (!batchId) { infoSpan.textContent = '库存: -'; infoSpan.className = 'stock-info'; qtyInput.max = ''; qtyInput.placeholder = '调拨数量'; qtyInput.value = ''; updateTransferTotal(); return; }
+    const item = inventory.find(i => i.id === batchId);
+    if (!item) { infoSpan.textContent = '库存: -'; infoSpan.className = 'stock-info'; return; }
+    infoSpan.textContent = `库存: ${getDisplayQty(item.qty)}箱`;
+    infoSpan.className = 'stock-info stock-ok';
+    qtyInput.max = item.qty;
+    qtyInput.placeholder = `最大 ${getDisplayQty(item.qty)}箱`;
+    validateTransferQty(qtyInput);
+    updateTransferTotal();
+}
+
+function validateTransferQty(input) {
+    const row = input.closest('.transfer-row');
+    const select = row.querySelector('.transfer-batch-select');
+    const batchId = select.value;
+    if (!batchId) return;
+    const item = inventory.find(i => i.id === batchId);
+    if (!item) return;
+    const val = parseFloat(input.value) || 0;
+    if (val > item.qty) input.classList.add('error');
+    else input.classList.remove('error');
+    updateTransferTotal();
+}
+
+function updateTransferTotal() {
+    const inputs = document.querySelectorAll('.transfer-qty');
+    let total = 0;
+    inputs.forEach(inp => { const val = parseFloat(inp.value) || 0; total += val; });
+    document.getElementById('transferTotalQty').textContent = getDisplayQty(total);
+}
+
+function toggleTransferCustomer() {
+    const direction = document.getElementById('transferDirectionSelect').value;
+    const group = document.getElementById('transferTargetCustomerGroup');
+    group.style.display = direction === 'customer_to_self' ? 'none' : 'block';
+    refreshTransferBatchOptions();
+}
+
+function openTransferModal() {
+    document.getElementById('transferModal').classList.add('active');
+    document.getElementById('transferForm').reset();
+    const btn = document.getElementById('submitTransferBtn');
+    if (btn) { btn.disabled = false; btn.textContent = '确认调拨'; }
+    populateCustomerSelect('transferTargetCustomer');
+    document.getElementById('transferBatchContainer').innerHTML = `
+        <div class="transfer-row">
+            <select class="transfer-batch-select" onchange="onTransferBatchChange(this)"><option value="">-- 选择批次 --</option></select>
+            <span class="stock-info">库存: -</span>
+            <input type="number" class="transfer-qty" placeholder="调拨数量" min="0.1" step="0.1" oninput="validateTransferQty(this)" />
+            <button type="button" class="btn btn-danger btn-xs" onclick="removeTransferRow(this)"><i class="fas fa-times"></i></button>
+        </div>
+    `;
+    toggleTransferCustomer();
+    refreshTransferBatchOptions();
+    updateTransferTotal();
+}
+
+function addTransferRow() {
+    const container = document.getElementById('transferBatchContainer');
+    const row = document.createElement('div');
+    row.className = 'transfer-row';
+    row.innerHTML = `
+        <select class="transfer-batch-select" onchange="onTransferBatchChange(this)"><option value="">-- 选择批次 --</option></select>
+        <span class="stock-info">库存: -</span>
+        <input type="number" class="transfer-qty" placeholder="调拨数量" min="0.1" step="0.1" oninput="validateTransferQty(this)" />
+        <button type="button" class="btn btn-danger btn-xs" onclick="removeTransferRow(this)"><i class="fas fa-times"></i></button>
+    `;
+    container.appendChild(row);
+    refreshTransferBatchOptions();
+}
+
+function removeTransferRow(btn) {
+    const row = btn.closest('.transfer-row');
+    if (document.getElementById('transferBatchContainer').children.length <= 1) return toast('至少保留一个批次', 'warn');
+    row.remove();
+    refreshTransferBatchOptions();
+    updateTransferTotal();
+}
+
+function submitTransfer(e) {
+    e.preventDefault();
+    const submitBtn = document.getElementById('submitTransferBtn');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '处理中...'; }
+
+    const direction = document.getElementById('transferDirectionSelect').value;
+    const targetCustomerId = document.getElementById('transferTargetCustomer').value;
+    const note = document.getElementById('transferNote').value.trim();
+
+    if (direction === 'self_to_customer' && !targetCustomerId) {
+        toast('请选择目标客户', 'error');
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '确认调拨'; }
+        return;
+    }
+
+    const rows = document.querySelectorAll('.transfer-row');
+    const transferItems = [];
+    let hasError = false;
+    let totalQty = 0;
+    const usedBatchIds = [];
+
+    rows.forEach(row => {
+        const select = row.querySelector('.transfer-batch-select');
+        const qtyInput = row.querySelector('.transfer-qty');
+        const batchId = select.value;
+        const qty = parseFloat(qtyInput.value);
+        if (!batchId) { hasError = true; toast('请选择所有批次', 'error'); return; }
+        if (!qty || qty <= 0) { hasError = true; toast('请输入有效调拨数量', 'error'); return; }
+        if (usedBatchIds.includes(batchId)) { hasError = true; toast(`批次重复选择，请检查`, 'error'); return; }
+        usedBatchIds.push(batchId);
+        const item = inventory.find(i => i.id === batchId);
+        if (!item) { hasError = true; toast('未找到批次', 'error'); return; }
+        if (qty > item.qty) { hasError = true; toast(`❌ ${item.variety} 库存不足 (当前 ${getDisplayQty(item.qty)}箱)`, 'error'); return; }
+        transferItems.push({ item, qty });
+        totalQty += qty;
+    });
+
+    if (hasError || transferItems.length === 0) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '确认调拨'; }
+        return;
+    }
+
+    const directionLabel = direction === 'customer_to_self' ? '客户→自有' : '自有→客户';
+    const transferDetails = [];
+
+    transferItems.forEach(({ item, qty }) => {
+        const sourceOwnerLabel = item.owner === 'self' ? '自有' : getCustomerName(item.customerId);
+        const typeLabel = item.type === 'raw' ? '带核' : '无核';
+        item.qty -= qty;
+
+        let targetOwner, targetCustomerIdVal;
+        if (direction === 'customer_to_self') {
+            targetOwner = 'self';
+            targetCustomerIdVal = null;
+        } else {
+            targetOwner = 'customer';
+            targetCustomerIdVal = targetCustomerId;
+        }
+
+        let targetItem = inventory.find(i =>
+            i.variety === item.variety && i.type === item.type && i.owner === targetOwner &&
+            (targetOwner === 'self' || i.customerId === targetCustomerIdVal)
+        );
+        if (targetItem) {
+            targetItem.qty += qty;
+        } else {
+            inventory.push({
+                id: genId(),
+                variety: item.variety,
+                type: item.type,
+                qty: qty,
+                owner: targetOwner,
+                customerId: targetCustomerIdVal,
+                note: `调拨 ${directionLabel} ${note || ''}`,
+                createdAt: new Date().toISOString().slice(0, 10)
+            });
+        }
+        transferDetails.push(`${sourceOwnerLabel} ${item.variety} ${typeLabel} ${getDisplayQty(qty)}箱 → ${targetOwner === 'self' ? '自有' : getCustomerName(targetCustomerIdVal)}`);
+    });
+
+    inventory = inventory.filter(i => i.qty > 0);
+
+    const transferRecord = {
+        id: genId(),
+        direction: direction,
+        directionLabel: directionLabel,
+        targetCustomerId: targetCustomerId || null,
+        items: transferItems.map(({ item, qty }) => ({
+            variety: item.variety,
+            type: item.type,
+            qty: qty,
+            sourceOwner: item.owner,
+            sourceCustomerId: item.customerId
+        })),
+        note: note || '',
+        totalQty: totalQty,
+        createdAt: new Date().toLocaleString('zh-CN')
+    };
+    transferRecords.push(transferRecord);
+
+    addLog('调拨', `${directionLabel}：${transferDetails.join('；')}${note ? ` 备注:${note}` : ''}，合计 ${getDisplayQty(totalQty)}箱`);
+
+    await saveAll();
+    renderAll();
+    closeModal('transferModal');
+    toast(`✅ 调拨成功！合计 ${getDisplayQty(totalQty)}箱`);
+
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '确认调拨'; }
+}
+
+// ================================================================
+//  KPI 渲染
+// ================================================================
+
+function renderKPI() {
+    const selfRaw = inventory.filter(i => i.owner === 'self' && i.type === 'raw').reduce((s, i) => s + i.qty, 0);
+    const selfProduct = inventory.filter(i => i.owner === 'self' && i.type === 'product').reduce((s, i) => s + i.qty, 0);
+    const customerRaw = inventory.filter(i => i.owner === 'customer' && i.type === 'raw').reduce((s, i) => s + i.qty, 0);
+    const customerProduct = inventory.filter(i => i.owner === 'customer' && i.type === 'product').reduce((s, i) => s + i.qty, 0);
+    document.getElementById('kpiSelfRaw').textContent = getDisplayQty(selfRaw);
+    document.getElementById('kpiSelfProduct').textContent = getDisplayQty(selfProduct);
+    document.getElementById('kpiCustomerRaw').textContent = getDisplayQty(customerRaw);
+    document.getElementById('kpiCustomerProduct').textContent = getDisplayQty(customerProduct);
+    document.getElementById('kpiLogCount').textContent = operationLogs.length;
+}
+
+// ================================================================
+//  库存渲染
+// ================================================================
+
+function renderInventory() {
+    const ownerFilter = document.getElementById('invOwner').value;
+    const customerFilter = document.getElementById('invCustomer').value;
+    const typeFilter = document.getElementById('invType').value;
+
+    const customerSelect = document.getElementById('invCustomer');
+    const currentCust = customerSelect.value;
+    customerSelect.innerHTML = `<option value="all">全部客户</option>` + customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    if (customers.some(c => c.id === currentCust)) customerSelect.value = currentCust;
+
+    let list = inventory.filter(i => i.qty > 0);
+    if (ownerFilter === 'self') list = list.filter(i => i.owner === 'self');
+    else if (ownerFilter === 'customer') list = list.filter(i => i.owner === 'customer');
+    if (customerFilter !== 'all') list = list.filter(i => i.customerId === customerFilter);
+    if (typeFilter !== 'all') list = list.filter(i => i.type === typeFilter);
+
+    const tbody = document.getElementById('inventoryTable');
+    if (list.length === 0) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="7">暂无库存</td></tr>`;
+    } else {
+        list.sort((a, b) => {
+            if (a.owner !== b.owner) return a.owner === 'self' ? -1 : 1;
+            if (a.type !== b.type) return a.type === 'raw' ? -1 : 1;
+            return a.variety.localeCompare(b.variety);
+        });
+
+        tbody.innerHTML = list.map(i => {
+            const ownerLabel = getOwnerLabel(i.owner, i.customerId);
+            const ownerBadge = getOwnerBadge(i.owner, i.customerId);
+            const noteDisplay = i.note && i.note.trim() !== '' ? i.note : '点击添加备注';
+            const noteClass = i.note && i.note.trim() !== '' ? '' : 'editable-note-empty';
+            const customerName = i.customerId ? getCustomerName(i.customerId) : '-';
+            const typeLabel = i.type === 'raw' ? '带核' : '无核';
+            return `
+                <tr>
+                    <td><strong>${typeLabel} ${i.variety}</strong></td>
+                    <td><span class="badge ${ownerBadge}">${ownerLabel}</span></td>
+                    <td>${customerName}</td>
+                    <td><span class="badge ${i.type === 'raw' ? 'badge-raw' : 'badge-product'}">${typeLabel}</span></td>
+                    <td><strong>${getDisplayQty(i.qty)}</strong> 箱</td>
+                    <td class="editable-note ${noteClass}" data-id="${i.id}" title="双击编辑备注" ondblclick="editNote2('${i.id}')">
+                        ${noteDisplay}
+                    </td>
+                    <td class="action-icons">
+                        <i class="fas fa-edit" onclick="editInventory2('${i.id}')" title="编辑数量"></i>
+                        <i class="fas fa-trash text-danger" onclick="deleteInventory2('${i.id}')" title="删除"></i>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    renderSummary(list);
+    renderKPI();
+}
+
+function renderSummary(filteredList) {
+    const tbody = document.getElementById('summaryTable');
+    const data = filteredList || inventory.filter(i => i.qty > 0);
+    const groups = {};
+    data.forEach(item => {
+        if (item.qty === 0) return;
+        const ownerKey = item.owner === 'self' ? 'self' : (item.customerId || 'unknown');
+        const ownerLabel = item.owner === 'self' ? '自有' : getCustomerName(item.customerId) || '客户';
+        const key = `${item.variety}|${ownerKey}|${item.type}`;
+        if (!groups[key]) {
+            groups[key] = { variety: item.variety, owner: ownerLabel, type: item.type, qty: 0 };
+        }
+        groups[key].qty += item.qty;
+    });
+
+    const sortedKeys = Object.keys(groups).sort();
+    let totalQty = 0;
+    let html = '';
+
+    sortedKeys.forEach(key => {
+        const g = groups[key];
+        totalQty += g.qty;
+        const typeLabel = g.type === 'raw' ? '带核' : '无核';
+        const ownerBadge = g.owner === '自有' ? 'badge-self' : 'badge-customer';
+        html += `
+            <tr>
+                <td><strong>${g.variety}</strong></td>
+                <td><span class="badge ${ownerBadge}">${g.owner}</span></td>
+                <td><span class="badge ${g.type === 'raw' ? 'badge-raw' : 'badge-product'}">${typeLabel}</span></td>
+                <td style="text-align:right;font-weight:600;">${getDisplayQty(g.qty)} 箱</td>
+            </tr>
+        `;
+    });
+
+    if (html === '') {
+        html = `<tr class="empty-row"><td colspan="4">暂无库存数据</td></tr>`;
+    } else {
+        html += `
+            <tr class="summary-total">
+                <td colspan="3" style="text-align:right;"><strong>📊 合计</strong></td>
+                <td style="text-align:right;font-size:1rem;"><strong>${getDisplayQty(totalQty)} 箱</strong></td>
+            </tr>
+        `;
+    }
+    tbody.innerHTML = html;
+}
+
+// ================================================================
+//  编辑备注 / 编辑库存 / 删除库存
+// ================================================================
+
+function editNote2(id) {
+    const item = inventory.find(i => i.id === id);
+    if (!item) { toast('未找到该库存条目', 'error'); return; }
+    const currentNote = item.note || '';
+    const newNote = prompt(`修改 "${item.variety}" 的备注：`, currentNote);
+    if (newNote === null) return;
+    const oldNote = item.note || '';
+    item.note = newNote.trim();
+    addLog('备注修改', `${item.variety} (${getOwnerLabel(item.owner, item.customerId)}) 备注：「${oldNote}」→「${item.note}」`);
+    saveAll();
+    renderInventory();
+    toast('✅ 备注已更新');
+}
+
+function editInventory2(id) {
+    const item = inventory.find(i => i.id === id);
+    if (!item) return;
+    const newQty = parseFloat(prompt(`当前 ${item.variety} ${getOwnerLabel(item.owner, item.customerId)} 库存 ${getDisplayQty(item.qty)}箱，修改为：`, item.qty));
+    if (isNaN(newQty) || newQty < 0) return;
+    const oldQty = item.qty;
+    item.qty = newQty;
+    addLog('编辑库存', `${item.variety} (${getOwnerLabel(item.owner, item.customerId)}) ${getDisplayQty(oldQty)}箱 → ${getDisplayQty(newQty)}箱`);
+    saveAll();
+    renderInventory();
+    toast('✅ 已更新');
+}
+
+function deleteInventory2(id) {
+    if (!confirm('确定删除该库存条目？')) return;
+    const item = inventory.find(i => i.id === id);
+    if (item) { addLog('删除库存', `${item.variety} (${getOwnerLabel(item.owner, item.customerId)}) ${getDisplayQty(item.qty)}箱 已删除`); }
+    inventory = inventory.filter(i => i.id !== id);
+    saveAll();
+    renderInventory();
+    toast('已删除');
+}
+
+// ================================================================
+//  入库
+// ================================================================
+
+function openStockInModal() {
+    document.getElementById('stockInModal').classList.add('active');
+    document.getElementById('stockInForm').reset();
+    populateSelect('sinVariety', settings.varieties);
+}
+
+function stockIn(e) {
+    e.preventDefault();
+    const type = document.getElementById('sinType').value;
+    const variety = document.getElementById('sinVariety').value;
+    const qty = parseFloat(document.getElementById('sinQty').value);
+    const note = document.getElementById('sinNote').value.trim();
+    if (!qty || qty <= 0) return toast('请输入有效数量', 'error');
+
+    inventory.push({
+        id: genId(),
+        variety,
+        type: type,
+        qty,
+        owner: 'self',
+        customerId: null,
+        note: note || '',
+        createdAt: new Date().toISOString().slice(0, 10)
+    });
+
+    const typeLabel = type === 'raw' ? '带核' : '无核';
+    addLog('入库', `自有 ${typeLabel} ${variety} ${getDisplayQty(qty)}箱${note ? ` 备注:${note}` : ''}`);
+    saveAll();
+    renderAll();
+    closeModal('stockInModal');
+    toast(`✅ 自有 ${typeLabel} ${variety} ${getDisplayQty(qty)}箱 入库成功`);
+}
+
+// ================================================================
+//  客户入库
+// ================================================================
+
+function openCustomerStockInModal() {
+    document.getElementById('customerStockInModal').classList.add('active');
+    document.getElementById('customerStockInForm').reset();
+    populateCustomerSelect('csinCustomer');
+    populateSelect('csinVariety', settings.varieties);
+}
+
+function customerStockIn(e) {
+    e.preventDefault();
+    const customerId = document.getElementById('csinCustomer').value;
+    const type = document.getElementById('csinType').value;
+    const variety = document.getElementById('csinVariety').value;
+    const qty = parseFloat(document.getElementById('csinQty').value);
+    const note = document.getElementById('csinNote').value.trim();
+
+    if (!customerId) return toast('请选择客户', 'error');
+    if (!qty || qty <= 0) return toast('请输入有效数量', 'error');
+
+    const customerName = getCustomerName(customerId);
+    const typeLabel = type === 'raw' ? '带核' : '无核';
+
+    inventory.push({
+        id: genId(),
+        variety,
+        type: type,
+        qty,
+        owner: 'customer',
+        customerId: customerId,
+        note: note || '',
+        createdAt: new Date().toISOString().slice(0, 10)
+    });
+
+    addLog('入库', `客户 ${customerName} ${typeLabel} ${variety} ${getDisplayQty(qty)}箱${note ? ` 备注:${note}` : ''}`);
+    saveAll();
+    renderAll();
+    closeModal('customerStockInModal');
+    toast(`✅ 客户 ${customerName} ${typeLabel} ${variety} ${getDisplayQty(qty)}箱 入库成功`);
+}
+
+// ================================================================
+//  生产单管理
+// ================================================================
+
+function toggleOrderCustomer() {
+    const type = document.getElementById('orderType').value;
+    document.getElementById('orderCustomerGroup').style.display = type === 'customer' ? 'block' : 'none';
+    refreshOrderIngredientOptions();
+}
+
+function getOrderContext() {
+    const type = document.getElementById('orderType').value;
+    const customerId = document.getElementById('orderCustomer').value;
+    return { owner: type, customerId: type === 'customer' ? customerId : null };
+}
+
+function getAvailableOrderIngredients() {
+    const ctx = getOrderContext();
+    let items = inventory.filter(i => i.type === 'raw' && i.qty > 0);
+    if (ctx.owner === 'self') items = items.filter(i => i.owner === 'self');
+    else if (ctx.owner === 'customer' && ctx.customerId) items = items.filter(i => i.owner === 'customer' && i.customerId === ctx.customerId);
+    return items;
+}
+
+function refreshOrderIngredientOptions() {
+    const selects = document.querySelectorAll('.order-ingredient-variety');
+    const available = getAvailableOrderIngredients();
+    const selectedVarieties = [];
+    selects.forEach(sel => { if (sel.value) selectedVarieties.push(sel.value); });
+
+    const allVarieties = [...new Set(available.map(i => i.variety))].sort();
+
+    selects.forEach(sel => {
+        const currentVal = sel.value;
+        sel.innerHTML = `<option value="">-- 选择品种 --</option>`;
+        allVarieties.forEach(v => {
+            const stock = available.filter(i => i.variety === v).reduce((s, i) => s + i.qty, 0);
+            const isSelectedByOther = selectedVarieties.includes(v) && v !== currentVal;
+            const opt = document.createElement('option');
+            opt.value = v;
+            opt.textContent = `${v} (${getDisplayQty(stock)}箱)`;
+            if (isSelectedByOther) { opt.disabled = true; opt.textContent += ' ⚠️ 已选'; }
+            sel.appendChild(opt);
+        });
+        if (allVarieties.includes(currentVal)) sel.value = currentVal;
+        else sel.value = '';
+        updateOrderStockInfo(sel);
+    });
+}
+
+function updateOrderStockInfo(select) {
+    const row = select.closest('.ingredient-row');
+    const infoSpan = row.querySelector('.stock-info');
+    const variety = select.value;
+    if (!variety) { infoSpan.textContent = '库存: -'; infoSpan.className = 'stock-info'; return; }
+
+    const available = getAvailableOrderIngredients();
+    const stock = available.filter(i => i.variety === variety).reduce((s, i) => s + i.qty, 0);
+    infoSpan.textContent = `库存: ${getDisplayQty(stock)}箱`;
+    infoSpan.className = stock <= 0 ? 'stock-info stock-error' : stock < 5 ? 'stock-info stock-warn' : 'stock-info stock-ok';
+}
+
+function openOrderModal(orderId) {
+    const modal = document.getElementById('orderModal');
+    const title = document.getElementById('orderModalTitle');
+
+    document.getElementById('orderForm').reset();
+    document.getElementById('orderEditId').value = '';
+    document.getElementById('orderIngredientList').innerHTML = `
+        <div class="ingredient-row">
+            <select class="order-ingredient-variety" onchange="updateOrderStockInfo(this)"><option value="">-- 选择品种 --</option></select>
+            <span class="stock-info">库存: -</span>
+            <input type="number" class="order-ingredient-qty" placeholder="用量（箱）" min="0.1" step="0.1" />
+            <button type="button" class="btn btn-danger btn-xs" onclick="removeOrderIngredient(this)"><i class="fas fa-times"></i></button>
+        </div>
+    `;
+    document.getElementById('orderOutputList').innerHTML = `
+        <div class="output-row">
+            <input type="text" class="order-output-name" placeholder="产品名称" />
+            <input type="number" class="order-output-qty" placeholder="数量（箱）" min="0.1" step="0.1" />
+            <button type="button" class="btn btn-danger btn-xs" onclick="removeOrderOutput(this)"><i class="fas fa-times"></i></button>
+        </div>
+    `;
+
+    populateCustomerSelect('orderCustomer');
+    document.getElementById('orderCustomerGroup').style.display = 'none';
+
+    if (orderId) {
+        title.textContent = '✏️ 编辑生产单';
+        const order = orders.find(o => o.id === orderId);
+        if (!order) { toast('未找到生产单', 'error'); return; }
+
+        document.getElementById('orderEditId').value = orderId;
+        document.getElementById('orderType').value = order.type || 'self';
+        if (order.type === 'customer') {
+            document.getElementById('orderCustomerGroup').style.display = 'block';
+            document.getElementById('orderCustomer').value = order.customerId || '';
+        }
+        document.getElementById('orderStatus').value = order.status || 'draft';
+        document.getElementById('orderNote').value = order.note || '';
+
+        if (order.ingredients && order.ingredients.length > 0) {
+            const ingList = document.getElementById('orderIngredientList');
+            ingList.innerHTML = '';
+            order.ingredients.forEach(ing => {
+                const row = document.createElement('div');
+                row.className = 'ingredient-row';
+                row.innerHTML = `
+                    <select class="order-ingredient-variety" onchange="updateOrderStockInfo(this)">
+                        <option value="${ing.variety}">${ing.variety}</option>
+                    </select>
+                    <span class="stock-info">库存: -</span>
+                    <input type="number" class="order-ingredient-qty" value="${ing.qty}" placeholder="用量（箱）" min="0.1" step="0.1" />
+                    <button type="button" class="btn btn-danger btn-xs" onclick="removeOrderIngredient(this)"><i class="fas fa-times"></i></button>
+                `;
+                ingList.appendChild(row);
+            });
+        }
+
+        if (order.outputs && order.outputs.length > 0) {
+            const outList = document.getElementById('orderOutputList');
+            outList.innerHTML = '';
+            order.outputs.forEach(out => {
+                const row = document.createElement('div');
+                row.className = 'output-row';
+                row.innerHTML = `
+                    <input type="text" class="order-output-name" value="${out.name || ''}" placeholder="产品名称" />
+                    <input type="number" class="order-output-qty" value="${out.qty || ''}" placeholder="数量（箱）" min="0.1" step="0.1" />
+                    <button type="button" class="btn btn-danger btn-xs" onclick="removeOrderOutput(this)"><i class="fas fa-times"></i></button>
+                `;
+                outList.appendChild(row);
+            });
+        }
+
+        refreshOrderIngredientOptions();
+    } else {
+        title.textContent = '📋 新建生产单';
+        refreshOrderIngredientOptions();
+    }
+
+    modal.classList.add('active');
+}
+
+function addOrderIngredient() {
+    const list = document.getElementById('orderIngredientList');
+    const row = document.createElement('div');
+    row.className = 'ingredient-row';
+    row.innerHTML = `
+        <select class="order-ingredient-variety" onchange="updateOrderStockInfo(this)"><option value="">-- 选择品种 --</option></select>
+        <span class="stock-info">库存: -</span>
+        <input type="number" class="order-ingredient-qty" placeholder="用量（箱）" min="0.1" step="0.1" />
+        <button type="button" class="btn btn-danger btn-xs" onclick="removeOrderIngredient(this)"><i class="fas fa-times"></i></button>
+    `;
+    list.appendChild(row);
+    refreshOrderIngredientOptions();
+}
+
+function removeOrderIngredient(btn) {
+    const row = btn.closest('.ingredient-row');
+    if (document.getElementById('orderIngredientList').children.length <= 1) return toast('至少保留一个原料', 'warn');
+    row.remove();
+    refreshOrderIngredientOptions();
+}
+
+function addOrderOutput() {
+    const list = document.getElementById('orderOutputList');
+    const row = document.createElement('div');
+    row.className = 'output-row';
+    row.innerHTML = `
+        <input type="text" class="order-output-name" placeholder="产品名称" />
+        <input type="number" class="order-output-qty" placeholder="数量（箱）" min="0.1" step="0.1" />
+        <button type="button" class="btn btn-danger btn-xs" onclick="removeOrderOutput(this)"><i class="fas fa-times"></i></button>
+    `;
+    list.appendChild(row);
+}
+
+function removeOrderOutput(btn) {
+    const row = btn.closest('.output-row');
+    if (document.getElementById('orderOutputList').children.length <= 1) return toast('至少保留一个产出', 'warn');
+    row.remove();
+}
+
+function saveOrder(e) {
+    e.preventDefault();
+
+    const editId = document.getElementById('orderEditId').value;
+    const type = document.getElementById('orderType').value;
+    const customerId = type === 'customer' ? document.getElementById('orderCustomer').value : null;
+    const status = document.getElementById('orderStatus').value;
+    const note = document.getElementById('orderNote').value.trim();
+
+    if (type === 'customer' && !customerId) return toast('请选择客户', 'error');
+
+    const ingredients = [];
+    document.querySelectorAll('#orderIngredientList .ingredient-row').forEach(row => {
+        const variety = row.querySelector('.order-ingredient-variety').value;
+        const qty = parseFloat(row.querySelector('.order-ingredient-qty').value);
+        if (variety && qty && qty > 0) ingredients.push({ variety, qty });
+    });
+    if (ingredients.length === 0) return toast('请添加至少一个原料', 'error');
+
+    const outputs = [];
+    document.querySelectorAll('#orderOutputList .output-row').forEach(row => {
+        const name = row.querySelector('.order-output-name').value.trim();
+        const qty = parseFloat(row.querySelector('.order-output-qty').value);
+        if (name && qty && qty > 0) outputs.push({ name, qty });
+    });
+    if (outputs.length === 0) return toast('请添加至少一个产出产品', 'error');
+
+    const now = new Date().toLocaleString('zh-CN');
+    let order;
+
+    if (editId) {
+        order = orders.find(o => o.id === editId);
+        if (!order) return toast('未找到生产单', 'error');
+
+        if (order.status === 'completed') { rollbackOrderFromInventory(order); }
+
+        order.type = type;
+        order.customerId = customerId;
+        order.status = status;
+        order.note = note;
+        order.ingredients = ingredients;
+        order.outputs = outputs;
+        order.updatedAt = now;
+        addLog('生产', `更新生产单 #${editId.slice(0,6)} ${type === 'self' ? '自有' : '客户 ' + getCustomerName(customerId)}`);
+    } else {
+        order = {
+            id: genId(),
+            type: type,
+            customerId: customerId,
+            status: status,
+            note: note,
+            ingredients: ingredients,
+            outputs: outputs,
+            createdAt: now,
+            updatedAt: now
+        };
+        orders.push(order);
+        addLog('生产', `创建${type === 'self' ? '自有' : '客户'}生产单 #${order.id.slice(0,6)}${type === 'customer' ? ' 客户 ' + getCustomerName(customerId) : ''}`);
+    }
+
+    if (order.status === 'completed') {
+        const ctx = { owner: type, customerId: customerId };
+        let insufficient = [];
+        for (const ing of ingredients) {
+            const stock = inventory.filter(i =>
+                i.type === 'raw' && i.variety === ing.variety && i.owner === ctx.owner &&
+                (ctx.owner === 'self' || i.customerId === ctx.customerId)
+            ).reduce((s, i) => s + i.qty, 0);
+            if (stock < ing.qty) insufficient.push(`${ing.variety} (需要 ${getDisplayQty(ing.qty)}，库存 ${getDisplayQty(stock)})`);
+        }
+        if (insufficient.length > 0) {
+            if (!confirm(`⚠️ 以下原料库存不足：\n${insufficient.join('\n')}\n\n仍然标记为完成？`)) {
+                order.status = 'draft';
+                saveAll();
+                renderAll();
+                closeModal('orderModal');
+                toast('已保存为草稿');
+                return;
+            }
+        }
+        applyOrderToInventory(order);
+    }
+
+    saveAll();
+    renderAll();
+    closeModal('orderModal');
+    toast(`✅ 生产单已${editId ? '更新' : '创建'}`);
+}
+
+function renderOrders() {
+    const typeFilter = document.getElementById('orderTypeFilter').value;
+    const customerFilter = document.getElementById('orderCustomerFilter').value;
+    const statusFilter = document.getElementById('orderStatusFilter').value;
+
+    const custSelect = document.getElementById('orderCustomerFilter');
+    const curCust = custSelect.value;
+    custSelect.innerHTML = `<option value="all">全部客户</option>` + customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    if (customers.some(c => c.id === curCust)) custSelect.value = curCust;
+
+    let list = orders;
+    if (typeFilter !== 'all') list = list.filter(o => o.type === typeFilter);
+    if (customerFilter !== 'all') list = list.filter(o => o.customerId === customerFilter);
+    if (statusFilter !== 'all') list = list.filter(o => o.status === statusFilter);
+
+    const tbody = document.getElementById('orderTable');
+    if (list.length === 0) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="8">暂无生产单</td></tr>`;
+        return;
+    }
+
+    list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    tbody.innerHTML = list.map(o => {
+        const typeLabel = o.type === 'self' ? '自有' : '客户加工';
+        const typeBadge = o.type === 'self' ? 'badge-self' : 'badge-customer';
+        const customerName = o.customerId ? getCustomerName(o.customerId) : '-';
+        const ingredientsStr = o.ingredients.map(i => `${i.variety} ${getDisplayQty(i.qty)}箱`).join('+');
+        const outputsStr = o.outputs.map(out => `${out.name} ${getDisplayQty(out.qty)}箱`).join('+');
+        const statusBadge = getStatusBadge(o.status);
+        const statusLabel = getStatusLabel(o.status);
+
+        return `
+            <tr>
+                <td><code>#${o.id.slice(0,6)}</code></td>
+                <td><span class="badge ${typeBadge}">${typeLabel}</span></td>
+                <td>${customerName}</td>
+                <td style="font-size:0.75rem;">${ingredientsStr || '-'}</td>
+                <td style="font-size:0.75rem;">${outputsStr || '-'}</td>
+                <td><span class="badge ${statusBadge}">${statusLabel}</span></td>
+                <td style="font-size:0.7rem;">${o.createdAt}</td>
+                <td class="action-icons">
+                    <i class="fas fa-eye text-success" onclick="viewOrder('${o.id}')" title="查看详情"></i>
+                    <i class="fas fa-edit" onclick="openOrderModal('${o.id}')" title="编辑"></i>
+                    <i class="fas fa-trash text-danger" onclick="deleteOrder('${o.id}')" title="删除"></i>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function viewOrder(id) {
+    const order = orders.find(o => o.id === id);
+    if (!order) { toast('未找到生产单', 'error'); return; }
+
+    const modal = document.getElementById('orderDetailModal');
+    document.getElementById('orderDetailTitle').textContent = `📄 生产单 #${id.slice(0,6)}`;
+
+    const typeLabel = order.type === 'self' ? '自有' : '客户加工';
+    const customerName = order.customerId ? getCustomerName(order.customerId) : '-';
+
+    let html = `
+        <div class="order-detail-card">
+            <div class="row">
+                <div class="item"><div class="label">类型</div><div class="value"><span class="badge ${order.type === 'self' ? 'badge-self' : 'badge-customer'}">${typeLabel}</span></div></div>
+                ${order.customerId ? `<div class="item"><div class="label">客户</div><div class="value">${customerName}</div></div>` : ''}
+                <div class="item"><div class="label">状态</div><div class="value"><span class="badge ${getStatusBadge(order.status)}">${getStatusLabel(order.status)}</span></div></div>
+                <div class="item"><div class="label">创建时间</div><div class="value">${order.createdAt}</div></div>
+            </div>
+            ${order.note ? `<div style="margin-top:0.5rem;"><div class="label">备注</div><div>${order.note}</div></div>` : ''}
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div>
+                <h4 style="font-size:0.85rem;margin-bottom:0.3rem;">📥 原料</h4>
+                <div style="background:#f8fafc;padding:0.5rem;border-radius:12px;font-size:0.8rem;">
+                    ${order.ingredients.map(i => `${i.variety}：${getDisplayQty(i.qty)}箱`).join('<br/>') || '无'}
+                </div>
+            </div>
+            <div>
+                <h4 style="font-size:0.85rem;margin-bottom:0.3rem;">📤 产出</h4>
+                <div style="background:#f8fafc;padding:0.5rem;border-radius:12px;font-size:0.8rem;">
+                    ${order.outputs.map(o => `${o.name}：${getDisplayQty(o.qty)}箱`).join('<br/>') || '无'}
+                </div>
+            </div>
+        </div>
+    `;
+
+    if (order.status === 'completed') {
+        html += `
+            <div style="margin-top:0.8rem;padding:0.5rem;background:#dcfce7;border-radius:12px;font-size:0.8rem;color:#166534;">
+                ✅ 已完成 - 库存已更新
+            </div>
+        `;
+    } else {
+        html += `
+            <div style="margin-top:0.8rem;padding:0.5rem;background:#fef9c3;border-radius:12px;font-size:0.8rem;color:#854d0e;">
+                ⏳ 草稿 - 库存未变更
+            </div>
+        `;
+    }
+
+    document.getElementById('orderDetailContent').innerHTML = html;
+    modal.classList.add('active');
+}
+
+function deleteOrder(id) {
+    if (!confirm('确定删除该生产单？')) return;
+    const order = orders.find(o => o.id === id);
+    if (!order) return;
+
+    if (order.status === 'completed') {
+        if (!confirm('该生产单已完成，删除将回滚库存变更。确定？')) return;
+        rollbackOrderFromInventory(order);
+    }
+
+    addLog('删除记录', `删除${order.type === 'self' ? '自有' : '客户'}生产单 #${id.slice(0,6)}`);
+    orders = orders.filter(o => o.id !== id);
+    saveAll();
+    renderAll();
+    toast('已删除');
+}
+
+// ================================================================
+//  调拨记录渲染
+// ================================================================
+
+function renderTransfers() {
+    const directionFilter = document.getElementById('transferDirection').value;
+    const customerFilter = document.getElementById('transferCustomer').value;
+
+    const custSelect = document.getElementById('transferCustomer');
+    const curCust = custSelect.value;
+    custSelect.innerHTML = `<option value="all">全部客户</option>` + customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    if (customers.some(c => c.id === curCust)) custSelect.value = curCust;
+
+    let list = transferRecords;
+    if (directionFilter !== 'all') list = list.filter(t => t.direction === directionFilter);
+    if (customerFilter !== 'all') list = list.filter(t => t.targetCustomerId === customerFilter);
+
+    const tbody = document.getElementById('transferTable');
+    if (list.length === 0) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="10">暂无调拨记录</td></tr>`;
+        return;
+    }
+
+    list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    tbody.innerHTML = list.map(t => {
+        const directionLabel = t.direction === 'customer_to_self' ? '客户 → 自有' : '自有 → 客户';
+        const dirBadge = 'badge-transfer';
+        const itemsStr = t.items.map(item =>
+            `${item.variety} ${item.type === 'raw' ? '带核' : '无核'} ${getDisplayQty(item.qty)}箱`
+        ).join('；');
+        const sourceLabel = t.items[0]?.sourceOwner === 'self' ? '自有' : getCustomerName(t.items[0]?.sourceCustomerId);
+        const targetLabel = t.targetCustomerId ? getCustomerName(t.targetCustomerId) : '自有';
+
+        return `
+            <tr>
+                <td><code>#${t.id.slice(0,6)}</code></td>
+                <td><span class="badge ${dirBadge}">${directionLabel}</span></td>
+                <td>${itemsStr}</td>
+                <td>${getDisplayQty(t.totalQty)} 箱</td>
+                <td>${sourceLabel}</td>
+                <td>${targetLabel}</td>
+                <td>${t.note || '-'}</td>
+                <td style="font-size:0.7rem;">${t.createdAt}</td>
+                <td class="action-icons">
+                    <i class="fas fa-trash text-danger" onclick="deleteTransfer('${t.id}')" title="删除"></i>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function deleteTransfer(id) {
+    if (!confirm('确定删除该调拨记录？（库存不会回滚）')) return;
+    const record = transferRecords.find(t => t.id === id);
+    if (record) { addLog('删除记录', `删除调拨记录 #${id.slice(0,6)}`); }
+    transferRecords = transferRecords.filter(t => t.id !== id);
+    saveAll();
+    renderAll();
+    toast('已删除');
+}
+
+// ================================================================
+//  出库
+// ================================================================
+
+function toggleOutCustomer() {
+    const type = document.getElementById('outOwnerType').value;
+    document.getElementById('outCustomerGroup').style.display = type === 'customer' ? 'block' : 'none';
+    refreshOutBatchOptions();
+}
+
+function getOutContext() {
+    const type = document.getElementById('outOwnerType').value;
+    const customerId = document.getElementById('outCustomer').value;
+    return { owner: type, customerId: type === 'customer' ? customerId : null };
+}
+
+function getAvailableOutBatches() {
+    const ctx = getOutContext();
+    let items = inventory.filter(i => i.qty > 0);
+    if (ctx.owner === 'self') items = items.filter(i => i.owner === 'self');
+    else if (ctx.owner === 'customer' && ctx.customerId) items = items.filter(i => i.owner === 'customer' && i.customerId === ctx.customerId);
+    return items;
+}
+
+function refreshOutBatchOptions() {
+    const selects = document.querySelectorAll('.out-batch-select');
+    const available = getAvailableOutBatches();
+    const selectedIds = [];
+    selects.forEach(sel => { if (sel.value && available.some(b => b.id === sel.value)) selectedIds.push(sel.value); });
+
+    selects.forEach(sel => {
+        const currentVal = sel.value;
+        sel.innerHTML = `<option value="">-- 选择批次 --</option>`;
+        available.forEach(item => {
+            const isSelectedByOther = selectedIds.includes(item.id) && item.id !== currentVal;
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            const typeLabel = item.type === 'raw' ? '带核' : '无核';
+            opt.textContent = `${item.variety} ${typeLabel} | ${getDisplayQty(item.qty)}箱${item.note ? ' | ' + item.note : ''}`;
+            if (isSelectedByOther) { opt.disabled = true; opt.textContent += ' ⚠️ 已选'; }
+            sel.appendChild(opt);
+        });
+        if (currentVal && available.some(b => b.id === currentVal)) sel.value = currentVal;
+        else sel.value = '';
+        updateOutBatchInfo(sel);
+    });
+    updateOutTotal2();
+}
+
+function onOutBatchChange(select) { refreshOutBatchOptions(); }
+
+function updateOutBatchInfo(select) {
+    const row = select.closest('.out-batch-row');
+    const infoSpan = row.querySelector('.stock-info');
+    const qtyInput = row.querySelector('.out-qty');
+    const batchId = select.value;
+    if (!batchId) { infoSpan.textContent = '库存: -'; infoSpan.className = 'stock-info'; qtyInput.max = ''; qtyInput.placeholder = '出库数量'; qtyInput.value = ''; updateOutTotal2(); return; }
+    const item = inventory.find(i => i.id === batchId);
+    if (!item) { infoSpan.textContent = '库存: -'; infoSpan.className = 'stock-info'; return; }
+    infoSpan.textContent = `库存: ${getDisplayQty(item.qty)}箱`;
+    infoSpan.className = 'stock-info stock-ok';
+    qtyInput.max = item.qty;
+    qtyInput.placeholder = `最大 ${getDisplayQty(item.qty)}箱`;
+    validateOutQty2(qtyInput);
+    updateOutTotal2();
+}
+
+function validateOutQty2(input) {
+    const row = input.closest('.out-batch-row');
+    const select = row.querySelector('.out-batch-select');
+    const batchId = select.value;
+    if (!batchId) return;
+    const item = inventory.find(i => i.id === batchId);
+    if (!item) return;
+    const val = parseFloat(input.value) || 0;
+    if (val > item.qty) input.classList.add('error');
+    else input.classList.remove('error');
+    updateOutTotal2();
+}
+
+function updateOutTotal2() {
+    const inputs = document.querySelectorAll('.out-qty');
+    let total = 0;
+    inputs.forEach(inp => { const val = parseFloat(inp.value) || 0; total += val; });
+    document.getElementById('outTotalQty2').textContent = getDisplayQty(total);
+}
+
+function openOutModal() {
+    document.getElementById('outModal').classList.add('active');
+    document.getElementById('outForm').reset();
+    const btn = document.getElementById('submitOutBtn');
+    if (btn) { btn.disabled = false; btn.textContent = '确认出库'; }
+    populateCustomerSelect('outCustomer');
+    document.getElementById('outBatchContainer').innerHTML = `
+        <div class="out-batch-row">
+            <select class="out-batch-select" onchange="onOutBatchChange(this)"><option value="">-- 选择批次 --</option></select>
+            <span class="stock-info">库存: -</span>
+            <input type="number" class="out-qty" placeholder="出库数量" min="0.1" step="0.1" oninput="validateOutQty2(this)" />
+            <button type="button" class="btn btn-danger btn-xs" onclick="removeOutRow2(this)"><i class="fas fa-times"></i></button>
+        </div>
+    `;
+    toggleOutCustomer();
+    refreshOutBatchOptions();
+    updateOutTotal2();
+}
+
+function addOutRow() {
+    const container = document.getElementById('outBatchContainer');
+    const row = document.createElement('div');
+    row.className = 'out-batch-row';
+    row.innerHTML = `
+        <select class="out-batch-select" onchange="onOutBatchChange(this)"><option value="">-- 选择批次 --</option></select>
+        <span class="stock-info">库存: -</span>
+        <input type="number" class="out-qty" placeholder="出库数量" min="0.1" step="0.1" oninput="validateOutQty2(this)" />
+        <button type="button" class="btn btn-danger btn-xs" onclick="removeOutRow2(this)"><i class="fas fa-times"></i></button>
+    `;
+    container.appendChild(row);
+    refreshOutBatchOptions();
+}
+
+function removeOutRow2(btn) {
+    const row = btn.closest('.out-batch-row');
+    if (document.getElementById('outBatchContainer').children.length <= 1) return toast('至少保留一个批次', 'warn');
+    row.remove();
+    refreshOutBatchOptions();
+    updateOutTotal2();
+}
+
+function submitOut(e) {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('submitOutBtn');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '处理中...'; }
+
+    const rows = document.querySelectorAll('.out-batch-row');
+    const outItems = [];
+    let hasError = false;
+    let totalQty = 0;
+    const usedBatchIds = [];
+
+    rows.forEach(row => {
+        const select = row.querySelector('.out-batch-select');
+        const qtyInput = row.querySelector('.out-qty');
+        const batchId = select.value;
+        const qty = parseFloat(qtyInput.value);
+
+        if (!batchId) { hasError = true; toast('请选择所有批次', 'error'); return; }
+        if (!qty || qty <= 0) { hasError = true; toast('请输入有效出库数量', 'error'); return; }
+
+        if (usedBatchIds.includes(batchId)) {
+            hasError = true;
+            toast(`批次 "${batchId}" 重复选择，请检查`, 'error');
+            return;
+        }
+        usedBatchIds.push(batchId);
+
+        const item = inventory.find(i => i.id === batchId);
+        if (!item) { hasError = true; toast('未找到批次', 'error'); return; }
+
+        if (qty > item.qty) {
+            hasError = true;
+            toast(`❌ ${item.variety} 库存不足 (当前 ${getDisplayQty(item.qty)}箱)`, 'error');
+            return;
+        }
+
+        outItems.push({ item, qty });
+        totalQty += qty;
+    });
+
+    if (hasError || outItems.length === 0) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '确认出库'; }
+        return;
+    }
+
+    const note = document.getElementById('outNote2').value.trim();
+
+    const outDetails = [];
+    outItems.forEach(({ item, qty }) => {
+        item.qty -= qty;
+        const ownerLabel = item.owner === 'self' ? '自有' : getCustomerName(item.customerId);
+        const typeLabel = item.type === 'raw' ? '带核' : '无核';
+        outDetails.push(`${ownerLabel} ${item.variety} ${typeLabel} ${getDisplayQty(qty)}箱`);
+
+        outRecords.push({
+            id: genId(),
+            variety: item.variety,
+            type: item.type,
+            owner: item.owner,
+            customerId: item.customerId,
+            qty: qty,
+            note: note || '出库',
+            batchId: item.id,
+            batchNote: item.note || '',
+            createdAt: new Date().toLocaleString('zh-CN')
+        });
+    });
+
+    addLog('出库', `出库：${outDetails.join('；')}${note ? ` → ${note}` : ''}，合计 ${getDisplayQty(totalQty)}箱`);
+    saveAll();
+    renderAll();
+    closeModal('outModal');
+    toast(`✅ 出库成功！合计 ${getDisplayQty(totalQty)}箱`);
+
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '确认出库'; }
+}
+
+function renderOutRecords() {
+    const ownerFilter = document.getElementById('outOwner').value;
+    const customerFilter = document.getElementById('outCustomerFilter').value;
+
+    const custSelect = document.getElementById('outCustomerFilter');
+    const curCust = custSelect.value;
+    custSelect.innerHTML = `<option value="all">全部客户</option>` + customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    if (customers.some(c => c.id === curCust)) custSelect.value = curCust;
+
+    let list = outRecords;
+    if (ownerFilter === 'self') list = list.filter(o => o.owner === 'self');
+    else if (ownerFilter === 'customer') list = list.filter(o => o.owner === 'customer');
+    if (customerFilter !== 'all') list = list.filter(o => o.customerId === customerFilter);
+
+    const tbody = document.getElementById('outTable');
+    if (list.length === 0) { tbody.innerHTML = `<tr class="empty-row"><td colspan="10">暂无出库记录</td></tr>`; return; }
+    list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    tbody.innerHTML = list.map(o => {
+        const ownerLabel = o.owner === 'self' ? '自有' : getCustomerName(o.customerId);
+        const ownerBadge = o.owner === 'self' ? 'badge-self' : 'badge-customer';
+        const customerName = o.customerId ? getCustomerName(o.customerId) : '-';
+        return `
+            <tr>
+                <td><code>#${o.id.slice(0,6)}</code></td>
+                <td><span class="badge ${ownerBadge}">${ownerLabel}</span></td>
+                <td>${customerName}</td>
+                <td>${o.variety}</td>
+                <td><span class="badge ${o.type === 'raw' ? 'badge-raw' : 'badge-product'}">${o.type === 'raw' ? '带核' : '无核'}</span></td>
+                <td><strong>${getDisplayQty(o.qty)}</strong> 箱</td>
+                <td style="font-size:0.7rem;color:#64748b;">${o.batchNote || '-'}</td>
+                <td>${o.note || '-'}</td>
+                <td>${o.createdAt || '-'}</td>
+                <td class="action-icons">
+                    <i class="fas fa-trash text-danger" onclick="deleteOutRecord2('${o.id}')" title="删除"></i>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function deleteOutRecord2(id) {
+    if (!confirm('确定删除该出库记录？')) return;
+    const record = outRecords.find(o => o.id === id);
+    if (record) addLog('删除记录', `删除出库记录：${record.variety} ${getDisplayQty(record.qty)}箱`);
+    outRecords = outRecords.filter(o => o.id !== id);
+    saveAll();
+    renderAll();
+    toast('已删除');
+}
+
+// ================================================================
+//  统计
+// ================================================================
+
+function applyStatsFilter() {
+    statsDateFrom = document.getElementById('statsDateFrom').value || null;
+    statsDateTo = document.getElementById('statsDateTo').value || null;
+    renderStats();
+    updateStatsLabel();
+    toast('📊 统计已更新');
+}
+
+function resetStatsFilter() {
+    document.getElementById('statsDateFrom').value = '';
+    document.getElementById('statsDateTo').value = '';
+    statsDateFrom = null;
+    statsDateTo = null;
+    renderStats();
+    updateStatsLabel();
+    toast('📊 已重置为全部数据');
+}
+
+function updateStatsLabel() {
+    const label = document.getElementById('statsPeriodLabel');
+    if (statsDateFrom && statsDateTo) label.textContent = `📅 ${statsDateFrom} ~ ${statsDateTo}`;
+    else if (statsDateFrom) label.textContent = `📅 ${statsDateFrom} ~ 至今`;
+    else if (statsDateTo) label.textContent = `📅 至今 ~ ${statsDateTo}`;
+    else label.textContent = '📅 显示全部数据';
+}
+
+function renderStats() {
+    const typeFilter = document.getElementById('statsType').value;
+    const custFilter = document.getElementById('statsCustomer').value;
+
+    const custSelect = document.getElementById('statsCustomer');
+    const curCust = custSelect.value;
+    custSelect.innerHTML = `<option value="all">全部客户</option>` + customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    if (customers.some(c => c.id === curCust)) custSelect.value = curCust;
+
+    let list = customers;
+    if (custFilter !== 'all') list = list.filter(c => c.id === custFilter);
+
+    let filteredOrders = orders;
+    if (typeFilter !== 'all') filteredOrders = filteredOrders.filter(o => o.type === typeFilter);
+    if (custFilter !== 'all') filteredOrders = filteredOrders.filter(o => o.customerId === custFilter);
+    if (statsDateFrom || statsDateTo) {
+        filteredOrders = filteredOrders.filter(o => isDateInRange(o.createdAt ? o.createdAt.slice(0, 10) : '', statsDateFrom, statsDateTo));
+    }
+
+    const tbody = document.getElementById('statsTable');
+
+    const groups = {};
+    filteredOrders.forEach(o => {
+        const key = `${o.customerId || 'self'}|${o.type}`;
+        if (!groups[key]) {
+            groups[key] = { customerId: o.customerId, type: o.type, count: 0, rawTotal: 0, outputTotal: 0 };
+        }
+        groups[key].count++;
+        groups[key].rawTotal += calcTotalRawConsumed(o);
+        groups[key].outputTotal += calcTotalOutput(o);
+    });
+
+    const sortedKeys = Object.keys(groups).sort();
+    if (sortedKeys.length === 0) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="4">暂无数据</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = sortedKeys.map(key => {
+        const g = groups[key];
+        const customerName = g.customerId ? getCustomerName(g.customerId) : '自有';
+        const typeLabel = g.type === 'self' ? '自有' : '客户加工';
+        const typeBadge = g.type === 'self' ? 'badge-self' : 'badge-customer';
+        return `
+            <tr>
+                <td><strong>${customerName}</strong></td>
+                <td><span class="badge ${typeBadge}">${typeLabel}</span></td>
+                <td>${g.count}</td>
+                <td>${getDisplayQty(g.rawTotal)}</td>
+                <td>${getDisplayQty(g.outputTotal)}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+// ================================================================
+//  日志
+// ================================================================
+
+function renderLogs() {
+    const typeFilter = document.getElementById('logType').value;
+    let list = [...operationLogs];
+    if (typeFilter !== 'all') list = list.filter(l => l.type === typeFilter);
+    list.sort((a, b) => new Date(b.time) - new Date(a.time));
+
+    document.getElementById('logCountDisplay').textContent = `共 ${list.length} 条`;
+
+    const tbody = document.getElementById('logTable');
+    if (list.length === 0) { tbody.innerHTML = `<tr class="empty-row"><td colspan="4">暂无操作日志</td></tr>`; return; }
+
+    const typeBadgeMap = {
+        '入库': 'badge-log-in',
+        '生产': 'badge-log-prod',
+        '调拨': 'badge-transfer',
+        '出库': 'badge-log-out',
+        '编辑库存': 'badge-log-edit',
+        '删除库存': 'badge-log-delete',
+        '备注修改': 'badge-log-edit',
+        '删除记录': 'badge-log-delete',
+    };
+
+    tbody.innerHTML = list.map((l, idx) => `
+        <tr>
+            <td style="color:#94a3b8;font-size:0.7rem;">${idx + 1}</td>
+            <td style="font-size:0.7rem;white-space:nowrap;">${l.time}</td>
+            <td><span class="badge ${typeBadgeMap[l.type] || 'badge-log'}">${l.type}</span></td>
+            <td class="log-detail">${l.detail}</td>
+        </tr>
+    `).join('');
+}
+
+function clearLogFilter() {
+    document.getElementById('logType').value = 'all';
+    renderLogs();
+}
+
+function exportLogCSV() {
+    if (operationLogs.length === 0) { toast('暂无日志可导出', 'warn'); return; }
+    let csv = '序号,时间,操作类型,操作详情\n';
+    const sorted = [...operationLogs].sort((a, b) => new Date(a.time) - new Date(b.time));
+    sorted.forEach((l, i) => { csv += `${i+1},${l.time},${l.type},${l.detail}\n`; });
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `操作日志_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('✅ 日志已导出');
+}
+
+// ================================================================
+//  客户管理
+// ================================================================
+
+function addCustomer() {
+    const input = document.getElementById('newCustomer');
+    const val = input.value.trim();
+    if (!val) return toast('请输入客户名称', 'error');
+    if (customers.some(c => c.name === val)) return toast('客户已存在', 'error');
+    customers.push({ id: genId(), name: val });
+    addLog('设置变更', `添加客户：${val}`);
+    saveAll();
+    renderAll();
+    input.value = '';
+    toast(`✅ 已添加客户：${val}`);
+}
+
+function editCustomer(id) {
+    const c = customers.find(c => c.id === id);
+    if (!c) return;
+    const newName = prompt('修改客户名称：', c.name);
+    if (newName === null) return;
+    const trimmed = newName.trim();
+    if (!trimmed) return toast('名称不能为空', 'error');
+    if (customers.some(c => c.name === trimmed && c.id !== id)) return toast('客户已存在', 'error');
+    const oldName = c.name;
+    c.name = trimmed;
+    addLog('设置变更', `客户修改：${oldName} → ${trimmed}`);
+    saveAll();
+    renderAll();
+    toast('✅ 已更新');
+}
+
+function deleteCustomer(id) {
+    const c = customers.find(c => c.id === id);
+    if (!c) return;
+    const hasData = inventory.some(i => i.customerId === id) || orders.some(o => o.customerId === id) ||
+        transferRecords.some(t => t.targetCustomerId === id) || outRecords.some(o => o.customerId === id);
+    if (hasData && !confirm(`客户「${c.name}」有关联数据，删除将同时删除所有关联数据。确定？`)) return;
+    if (!hasData && !confirm(`确定删除客户「${c.name}」？`)) return;
+
+    inventory = inventory.filter(i => i.customerId !== id);
+    orders = orders.filter(o => o.customerId !== id);
+    transferRecords = transferRecords.filter(t => t.targetCustomerId !== id);
+    outRecords = outRecords.filter(o => o.customerId !== id);
+    customers = customers.filter(c => c.id !== id);
+    addLog('设置变更', `删除客户：${c.name}`);
+    saveAll();
+    renderAll();
+    toast(`已删除客户「${c.name}」`);
+}
+
+// ================================================================
+//  导入 / 导出 / 清空 / 重置
+// ================================================================
+
+async function exportData() {
+    const data = { inventory, orders, transferRecords, outRecords, operationLogs, customers, settings, exportedAt: new Date().toISOString() };
+    const json = JSON.stringify(data, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `调拨管理_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('✅ 数据已导出');
+}
+
+async function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            if (!data.inventory) throw new Error('数据格式不正确');
+            const choice = confirm('选择导入方式：\n\n点击「确定」= 覆盖\n点击「取消」= 合并');
+
+            if (choice) {
+                inventory = data.inventory || [];
+                orders = data.orders || [];
+                transferRecords = data.transferRecords || [];
+                outRecords = data.outRecords || [];
+                operationLogs = data.operationLogs || [];
+                customers = data.customers || [];
+                settings = data.settings || settings;
+                addLog('导入数据', `覆盖导入：商品 ${inventory.length} 条，客户 ${customers.length} 个`);
+            } else {
+                inventory = [...inventory, ...(data.inventory || [])];
+                orders = [...orders, ...(data.orders || [])];
+                transferRecords = [...transferRecords, ...(data.transferRecords || [])];
+                outRecords = [...outRecords, ...(data.outRecords || [])];
+                operationLogs = [...operationLogs, ...(data.operationLogs || [])];
+                const existingNames = customers.map(c => c.name);
+                (data.customers || []).forEach(c => { if (!existingNames.includes(c.name)) { customers.push(c);
+                        existingNames.push(c.name); } });
+                if (data.settings) {
+                    settings.varieties = [...new Set([...settings.varieties, ...(data.settings.varieties || [])])];
+                }
+                addLog('导入数据', `合并导入：新增商品 ${data.inventory?.length||0} 条`);
+            }
+            saveAll();
+            renderAll();
+            toast('✅ 数据导入成功！');
+        } catch (err) {
+            toast('❌ 导入失败：' + err.message, 'error');
+        }
+        event.target.value = '';
+    };
+    reader.readAsText(file);
+}
+
+async function resetAllData() {
+    if (!confirm('⚠️ 确定要重置所有数据吗？')) return;
+    addLog('重置数据', '重置为默认数据');
+    resetToDefault();
+    await saveAll();
+    renderAll();
+    toast('✅ 已重置为默认数据');
+}
+
+async function clearDataOnly() {
+    if (!confirm('⚠️ 确定清空所有业务数据？（设置保留）')) return;
+    if (!confirm('再次确认：数据不可恢复！')) return;
+    inventory = [];
+    orders = [];
+    transferRecords = [];
+    outRecords = [];
+    operationLogs = [];
+    saveAll();
+    renderAll();
+    toast('🗑️ 业务数据已清空');
+    closeModal('settingsModal');
+}
+
+// ================================================================
+//  设置
+// ================================================================
+
+function openSettingsModal() {
+    document.getElementById('settingsModal').classList.add('active');
+    renderSettings();
+}
+
+function renderSettings() {
+    const vList = document.getElementById('varietyList');
+    vList.innerHTML = settings.varieties.map((v, i) => `
+        <div class="settings-item">
+            <span class="label">${v}</span>
+            <span class="actions">
+                <i class="fas fa-pen text-success" onclick="editVariety3(${i})" title="编辑"></i>
+                <i class="fas fa-trash text-danger" onclick="removeVariety3(${i})" title="删除"></i>
+            </span>
+        </div>
+    `).join('');
+
+    const cList = document.getElementById('customerList');
+    if (customers.length === 0) {
+        cList.innerHTML = '<div style="color:#94a3b8;font-size:0.8rem;padding:0.2rem 0;">暂无客户</div>';
+    } else {
+        cList.innerHTML = customers.map(c => `
+            <div class="settings-item">
+                <span class="label">${c.name}</span>
+                <span class="actions">
+                    <i class="fas fa-pen text-success" onclick="editCustomer('${c.id}')" title="编辑"></i>
+                    <i class="fas fa-trash text-danger" onclick="deleteCustomer('${c.id}')" title="删除"></i>
+                </span>
+            </div>
+        `).join('');
+    }
+}
+
+function addVariety() {
+    const input = document.getElementById('newVariety');
+    const val = input.value.trim();
+    if (!val) return toast('请输入品种名称', 'error');
+    if (settings.varieties.includes(val)) return toast('品种已存在', 'error');
+    settings.varieties.push(val);
+    addLog('设置变更', `添加品种：${val}`);
+    saveAll();
+    renderAll();
+    input.value = '';
+    toast(`✅ 已添加品种：${val}`);
+}
+
+function editVariety3(index) {
+    const newVal = prompt('修改品种名称：', settings.varieties[index]);
+    if (newVal === null) return;
+    const trimmed = newVal.trim();
+    if (!trimmed) return toast('名称不能为空', 'error');
+    if (settings.varieties.includes(trimmed) && trimmed !== settings.varieties[index]) return toast('品种已存在', 'error');
+    const oldVal = settings.varieties[index];
+    settings.varieties[index] = trimmed;
+    addLog('设置变更', `品种修改：${oldVal} → ${trimmed}`);
+    saveAll();
+    renderAll();
+    toast('✅ 已更新');
+}
+
+function removeVariety3(index) {
+    const val = settings.varieties[index];
+    const hasStock = inventory.some(i => i.variety === val);
+    if (hasStock && !confirm(`品种「${val}」有库存，删除将同时删除库存。确定？`)) return;
+    if (!hasStock && !confirm(`确定删除品种「${val}」？`)) return;
+    inventory = inventory.filter(i => i.variety !== val);
+    settings.varieties.splice(index, 1);
+    addLog('设置变更', `删除品种：${val}`);
+    saveAll();
+    renderAll();
+    toast(`已删除品种「${val}」`);
+}
+
+// ================================================================
+//  渲染总控
+// ================================================================
+
+function renderAll() {
+    renderKPI();
+    renderInventory();
+    renderOrders();
+    renderTransfers();
+    renderOutRecords();
+    renderStats();
+    renderLogs();
+    renderSettings();
+    updateStatsLabel();
+}
+
+// ================================================================
+//  事件绑定
+// ================================================================
+
+document.querySelectorAll('.modal-overlay').forEach(el => {
+    el.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('active'); });
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(this.dataset.tab).classList.add('active');
+        if (this.dataset.tab === 'tabInventory') renderInventory();
+        if (this.dataset.tab === 'tabOrders') renderOrders();
+        if (this.dataset.tab === 'tabTransfer') renderTransfers();
+        if (this.dataset.tab === 'tabOut') renderOutRecords();
+        if (this.dataset.tab === 'tabStats') { renderStats(); updateStatsLabel(); }
+        if (this.dataset.tab === 'tabLog') renderLogs();
+    });
+});
+
+// ================================================================
+//  初始化
+// ================================================================
+
+loadAll();
+</script>
+</body>
+</html>
